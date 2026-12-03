@@ -1,1 +1,12 @@
-{}
+{
+  "Files_upload": {
+    "query": "filename=idcard.jpg",
+    "response": {
+      "fileId": "file_1Hk3mQ9vZpT2xW8bN5cR7aYd",
+      "contentType": "image/jpeg",
+      "sizeBytes": 284311,
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "createdAt": "2026-11-30T20:15:00+08:00"
+    }
+  }
+}

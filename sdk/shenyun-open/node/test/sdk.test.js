@@ -72,6 +72,22 @@ test("客户端：业务错误不重试，抛 SyOpenError", async () => {
   assert.equal(calls.length, 1);
 });
 
+test("上传：原始字节原样签名、原样发送", async () => {
+  const { f, calls } = fakeFetch([{ status: 200, body: { fileId: "file_1x" } }]);
+  const client = new SyOpenClient({ accessKeyId: V.accessKeyId, secret: V.secret, fetch: f });
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0x00]);
+  const r = await client.upload(png, { contentType: "image/png", filename: "身份证.png" });
+  assert.equal(r.fileId, "file_1x");
+  const init = calls[0].init;
+  assert.equal(calls[0].url, "https://api.sybb.pw/open/v1/files?filename=%E8%BA%AB%E4%BB%BD%E8%AF%81.png");
+  assert.equal(init.headers["Content-Type"], "image/png");
+  assert.ok(Buffer.from(init.body).equals(png), "请求体不被转成字符串");
+  const m = /Timestamp=(\d+), Nonce=([^,]+), Signature=([0-9a-f]+)/.exec(init.headers.Authorization);
+  const expected = authorization({ accessKeyId: V.accessKeyId, secret: V.secret, method: "POST", path: "/open/v1/files",
+    query: "filename=%E8%BA%AB%E4%BB%BD%E8%AF%81.png", contentType: "image/png", body: png, timestamp: Number(m[1]), nonce: m[2] });
+  assert.ok(expected.endsWith(m[3]), "签名按原始字节计算");
+});
+
 test("客户端：GET 查询串参与签名", async () => {
   const { f, calls } = fakeFetch([{ status: 200, body: { items: [] } }]);
   const client = new SyOpenClient({ accessKeyId: V.accessKeyId, secret: V.secret, fetch: f });

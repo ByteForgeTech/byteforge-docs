@@ -159,6 +159,8 @@ for (const o of ops) {
   const query = params.filter((p) => p.in === "query");
   const pathParams = params.filter((p) => p.in === "path");
   const bodySchema = op.requestBody?.content?.["application/json"]?.schema;
+  // 二进制请求体（文件上传）：没有 JSON Schema，列出允许的 Content-Type
+  const binaryTypes = op.requestBody && !bodySchema ? Object.keys(op.requestBody.content) : null;
   const respSchema = op.responses["200"]?.content?.["application/json"]?.schema;
 
   const reqExample = bodySchema ? ov.request ?? example(bodySchema) : undefined;
@@ -193,12 +195,20 @@ for (const o of ops) {
   if (bodySchema) {
     lines.push("## 请求体", "", schemaTables(bodySchema));
   }
+  if (binaryTypes) {
+    lines.push("## 请求体", "", `${op.requestBody.description}。\`Content-Type\` 取：${binaryTypes.map((t) => "`" + t + "`").join("、")}。`, "");
+  }
   lines.push("## 示例", "", "::: code-group", "", "```js [Node SDK]");
-  lines.push(`const res = await client.${method.toLowerCase() === "delete" ? "del" : method.toLowerCase()}(${sdkArgs.join(", ")});`, "```", "");
+  if (binaryTypes) {
+    lines.push(`const res = await client.upload(readFileSync("idcard.jpg"), { contentType: "image/jpeg", filename: "idcard.jpg" });`, "```", "");
+  } else {
+    lines.push(`const res = await client.${method.toLowerCase() === "delete" ? "del" : method.toLowerCase()}(${sdkArgs.join(", ")});`, "```", "");
+  }
   lines.push("```http [HTTP]");
   lines.push(`${method} /open/v1${pathExample}${queryExample ? "?" + queryExample : ""} HTTP/1.1`, "Host: api.sybb.pw",
     "Authorization: SY-HMAC-SHA256 Credential=ak_…, Timestamp=1796035200, Nonce=…, Signature=…");
   if (reqExample !== undefined) lines.push("Content-Type: application/json", "", JSON.stringify(reqExample, null, 2));
+  if (binaryTypes) lines.push("Content-Type: image/jpeg", "", "<文件的原始字节>");
   lines.push("```", "", ":::", "");
   if (respExample !== undefined) lines.push("响应 `200`：", "", json(respExample), "");
   if (respSchema) lines.push("## 响应", "", schemaTables(respSchema) || `类型：${typeName(respSchema)}`, "");

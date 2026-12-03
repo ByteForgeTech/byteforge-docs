@@ -118,4 +118,12 @@
   "sensitive" : false,
   "defaultChecked" : true,
   "endpoints" : [ "GET /webhooks · 通知地址列表", "POST /webhooks · 登记通知地址", "DELETE /webhooks/{webhookId} · 删除通知地址", "PATCH /webhooks/{webhookId} · 修改通知地址", "POST /webhooks/{webhookId}/rotate-secret · 轮换通知密钥", "POST /webhooks/{webhookId}/test · 发送测试事件" ]
+}, {
+  "code" : "files:write",
+  "group" : "工具",
+  "description" : "上传文件（证照、收款码、战绩截图等），得到 fileId 用于陪玩申请",
+  "readOnly" : false,
+  "sensitive" : false,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /files · 上传文件" ]
 } ]

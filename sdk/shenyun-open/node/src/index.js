@@ -130,21 +130,36 @@ export class SyOpenClient {
   verifyWebhook(rawBody, headers, secret, options) { return verifyWebhook(rawBody, headers, secret, options); }
 
   /**
+   * 上传文件（图片 / PDF，≤ 10 MB），返回 { fileId, contentType, sizeBytes, sha256, createdAt }。
+   * @param {Uint8Array} content 文件原始字节（如 fs.readFileSync 的结果）
+   * @param {object} o
+   * @param {string} o.contentType image/jpeg | image/png | image/webp | application/pdf
+   * @param {string} [o.filename]
+   */
+  upload(content, { contentType, filename, ...options } = {}) {
+    if (!(content instanceof Uint8Array)) throw new TypeError("content 须为 Buffer / Uint8Array");
+    if (!contentType) throw new TypeError("contentType 必填");
+    return this.request("POST", "/files", { body: content, contentType, query: filename ? { filename } : undefined, ...options });
+  }
+
+  /**
    * @param {string} method
    * @param {string} path      如 "/members/mb_xxx/coupons"（可带 ?查询串；不含 /open/v1 前缀）
    * @param {object} [o]
    * @param {object} [o.query] 查询参数对象
-   * @param {any}    [o.body]  对象（序列化一次，签名与发送用同一字符串）或已序列化的字符串
+   * @param {any}    [o.body]  对象（序列化一次，签名与发送用同一字符串）、已序列化的字符串，或二进制（Buffer / Uint8Array，配合 contentType）
+   * @param {string} [o.contentType] 二进制请求体的类型（JSON 请求体不用填）
    * @param {string} [o.operator] 操作人（自动 UTF-8 百分号编码）
    * @param {string} [o.requestId] 自己的请求号（X-Request-Id）
    */
-  async request(method, path, { query, body, operator, requestId } = {}) {
+  async request(method, path, { query, body, operator, requestId, contentType: binaryType } = {}) {
     let [p, rawQuery = ""] = path.split("?");
     const extra = buildQuery(query);
     rawQuery = [rawQuery, extra].filter(Boolean).join("&");
     const fullPath = this.basePath + (p.startsWith("/") ? p : "/" + p);
-    const payload = body === undefined || body === null ? "" : typeof body === "string" ? body : JSON.stringify(body);
-    const contentType = payload ? "application/json" : "";
+    const binary = body instanceof Uint8Array;
+    const payload = body === undefined || body === null ? "" : binary || typeof body === "string" ? body : JSON.stringify(body);
+    const contentType = binary ? binaryType || "application/octet-stream" : payload ? "application/json" : "";
     const op = operator ? encode(operator) : "";
     const url = this.origin + fullPath + (rawQuery ? "?" + rawQuery : "");
 
@@ -158,7 +173,7 @@ export class SyOpenClient {
       if (requestId) headers["X-Request-Id"] = requestId;
       let res, text;
       try {
-        res = await this.fetch(url, { method, headers, body: payload || undefined, signal: AbortSignal.timeout(this.timeoutMs) });
+        res = await this.fetch(url, { method, headers, body: payload.length ? payload : undefined, signal: AbortSignal.timeout(this.timeoutMs) });
         text = await res.text();
       } catch (e) {
         if (attempt < this.maxRetries) { await sleep(backoff(attempt)); continue; }

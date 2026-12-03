@@ -40,6 +40,9 @@ try {
 // 查询参数传对象，SDK 负责编码（包括时间里的 +）
 const page = await sy.get("/orders", { updatedAfter: "2026-11-30T00:00:00+08:00", limit: 100 });
 
+// 上传文件（图片 / PDF ≤ 10 MB），拿 fileId 用在陪玩申请的图片字段
+const { fileId } = await sy.upload(readFileSync("idcard.jpg"), { contentType: "image/jpeg" });
+
 // 验证 Webhook
 const event = sy.verifyWebhook(rawBody, req.headers, process.env.SY_WHSEC);   // 失败抛错
 ```
@@ -59,6 +62,8 @@ String json = r.body();          // 用你习惯的 JSON 库解析
 boolean replayed = r.replayed();
 
 SyResponse page = sy.get("/orders", Map.of("updatedAfter", "2026-11-30T00:00:00+08:00"));
+
+SyResponse file = sy.upload(Files.readAllBytes(Path.of("idcard.jpg")), "image/jpeg", "idcard.jpg");   // {"fileId":"file_…",…}
 
 // 错误：SyOpenException#getCode() / getStatus() / getRequestId() / getBody()
 // Webhook：SyWebhook.verify(whsec, timestamp, rawBody, signatureHeader)

@@ -86,7 +86,7 @@
 }, {
   "code" : "PAYLOAD_TOO_LARGE",
   "status" : 413,
-  "message" : "请求体超过 1 MB",
+  "message" : "请求体太大（JSON 不超过 1 MB，上传文件不超过 10 MB）",
   "retryable" : false
 }, {
   "code" : "UNSUPPORTED_MEDIA_TYPE",

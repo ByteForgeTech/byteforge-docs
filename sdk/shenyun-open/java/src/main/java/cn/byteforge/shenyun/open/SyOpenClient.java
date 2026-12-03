@@ -82,6 +82,18 @@ public final class SyOpenClient {
         return request("POST", path, null, jsonBody, options);
     }
 
+    /**
+     * 上传文件（图片 / PDF，≤ 10 MB），响应体是 {@code {"fileId": "file_…", ...}}。
+     *
+     * @param contentType image/jpeg、image/png、image/webp、application/pdf
+     * @param filename    可空
+     */
+    public SyResponse upload(byte[] content, String contentType, String filename) {
+        Objects.requireNonNull(content, "content");
+        Objects.requireNonNull(contentType, "contentType");
+        return send("POST", "/files", filename == null ? null : Map.of("filename", filename), content, contentType, Options.NONE);
+    }
+
     public SyResponse patch(String path, String jsonBody) {
         return request("PATCH", path, null, jsonBody, Options.NONE);
     }
@@ -96,6 +108,11 @@ public final class SyOpenClient {
      * @param jsonBody 请求体 JSON 字符串（原样签名、原样发送）；没有传 null
      */
     public SyResponse request(String method, String path, Map<String, ?> query, String jsonBody, Options options) {
+        byte[] body = jsonBody == null ? new byte[0] : jsonBody.getBytes(StandardCharsets.UTF_8);
+        return send(method, path, query, body, body.length > 0 ? "application/json" : null, options);
+    }
+
+    private SyResponse send(String method, String path, Map<String, ?> query, byte[] body, String contentType, Options options) {
         String p = path;
         String rawQuery = "";
         int q = p.indexOf('?');
@@ -106,8 +123,6 @@ public final class SyOpenClient {
         String extra = buildQuery(query);
         rawQuery = rawQuery.isEmpty() ? extra : extra.isEmpty() ? rawQuery : rawQuery + "&" + extra;
         String fullPath = base.getRawPath() + (p.startsWith("/") ? p : "/" + p);
-        byte[] body = jsonBody == null ? new byte[0] : jsonBody.getBytes(StandardCharsets.UTF_8);
-        String contentType = body.length > 0 ? "application/json" : null;
         String operator = options.operator == null ? null : SyOpenSigner.encode(options.operator);
         URI uri = URI.create(base.getScheme() + "://" + base.getRawAuthority() + fullPath + (rawQuery.isEmpty() ? "" : "?" + rawQuery));
 

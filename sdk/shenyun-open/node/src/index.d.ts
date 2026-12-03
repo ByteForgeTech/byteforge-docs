@@ -23,7 +23,8 @@ export declare class SyOpenError extends Error {
   status: number; code: string; requestId: string | null; details: Record<string, unknown> | null; retryAfter: number | null; body: unknown;
 }
 
-export interface RequestOptions { query?: Record<string, unknown>; body?: unknown; operator?: string; requestId?: string }
+export interface RequestOptions { query?: Record<string, unknown>; body?: unknown; operator?: string; requestId?: string; contentType?: string }
+export interface UploadedFile { fileId: string; contentType: string; sizeBytes: number; sha256: string; createdAt: string }
 export interface ClientOptions { accessKeyId: string; secret: string; baseUrl?: string; maxRetries?: number; timeoutMs?: number; fetch?: typeof fetch }
 
 export declare class SyOpenClient {
@@ -36,4 +37,6 @@ export declare class SyOpenClient {
   request<T = any>(method: string, path: string, options?: RequestOptions): Promise<T>;
   verifyWebhook<T = Record<string, unknown>>(rawBody: string | Uint8Array, headers: Record<string, string | undefined> | Headers, secret: string,
     options?: { toleranceSeconds?: number; now?: number }): SyEvent<T>;
+  upload(content: Uint8Array, options: { contentType: "image/jpeg" | "image/png" | "image/webp" | "application/pdf"; filename?: string;
+    operator?: string; requestId?: string }): Promise<UploadedFile>;
 }

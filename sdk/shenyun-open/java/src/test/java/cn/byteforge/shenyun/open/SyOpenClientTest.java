@@ -44,7 +44,7 @@ class SyOpenClientTest {
             r.put("method", ex.getRequestMethod());
             r.put("path", ex.getRequestURI().getRawPath());
             r.put("query", ex.getRequestURI().getRawQuery());
-            r.put("body", new String(body, StandardCharsets.UTF_8));
+            r.put("body", new String(body, StandardCharsets.ISO_8859_1));
             r.put("operator", ex.getRequestHeaders().getFirst("X-Sy-Operator"));
             r.put("contentType", ex.getRequestHeaders().getFirst("Content-Type"));
             Matcher m = AUTH.matcher(String.valueOf(ex.getRequestHeaders().getFirst("Authorization")));
@@ -130,6 +130,16 @@ class SyOpenClientTest {
         assertEquals("储值余额不足", e.getMessage());
         assertEquals("rq1", e.getRequestId());
         assertEquals(1, seen.size());
+    }
+
+    @Test
+    void uploadSignsRawBytes() {
+        byte[] png = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, (byte) 0xFF, 0};
+        SyResponse r = client.upload(png, "image/png", "身份证.png");
+        assertEquals(200, r.status(), "服务端按原始字节验签通过");
+        assertEquals("image/png", seen.get(0).get("contentType"));
+        assertEquals("filename=%E8%BA%AB%E4%BB%BD%E8%AF%81.png", seen.get(0).get("query"));
+        assertEquals(new String(png, StandardCharsets.ISO_8859_1), seen.get(0).get("body"), "二进制原样发送");
     }
 
     @Test

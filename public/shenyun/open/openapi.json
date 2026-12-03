@@ -24,6 +24,8 @@
   }, {
     "name" : "事件"
   }, {
+    "name" : "工具"
+  }, {
     "name" : "订单"
   }, {
     "name" : "基础"
@@ -31,8 +33,6 @@
     "name" : "会员"
   }, {
     "name" : "储值"
-  }, {
-    "name" : "工具"
   } ],
   "paths" : {
     "/backpack-items/{itemId}/cancel" : {
@@ -1792,6 +1792,157 @@
           },
           "403" : {
             "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files" : {
+      "post" : {
+        "operationId" : "Files_upload",
+        "summary" : "上传文件",
+        "description" : "请求体就是文件的**原始字节**（不是 multipart，不是 base64），`Content-Type` 写文件类型：\n`image/jpeg`、`image/png`、`image/webp`、`application/pdf`，单个文件不超过 10 MB。签名照常计算（请求体哈希就是文件内容的 SHA-256）。\n服务端按文件头识别真实类型，与 `Content-Type` 不一致直接拒绝。\n\n返回的 `fileId` 用在陪玩申请的图片字段里（如 `\"idcardImgOssIds\": [\"file_…\", \"file_…\"]`）。文件存进店铺的私有证照存储，\n只有店铺后台能看到。**上传后 24 小时内没被引用的文件会被自动清理**，所以上传失败直接重传即可，没有副作用。\n\n**权限范围**：`files:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "tags" : [ "工具" ],
+        "x-scope" : "files:write",
+        "requestBody" : {
+          "required" : true,
+          "description" : "文件的原始字节（不是 multipart、不是 base64）",
+          "content" : {
+            "image/jpeg" : {
+              "schema" : {
+                "type" : "string",
+                "format" : "binary"
+              }
+            },
+            "image/png" : {
+              "schema" : {
+                "type" : "string",
+                "format" : "binary"
+              }
+            },
+            "image/webp" : {
+              "schema" : {
+                "type" : "string",
+                "format" : "binary"
+              }
+            },
+            "application/pdf" : {
+              "schema" : {
+                "type" : "string",
+                "format" : "binary"
+              }
+            }
+          }
+        },
+        "parameters" : [ {
+          "name" : "filename",
+          "in" : "query",
+          "required" : false,
+          "description" : "原始文件名（可选，只用于店铺后台显示；后缀以识别出的真实类型为准）",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "x-errors" : [ "UNSUPPORTED_MEDIA_TYPE", "PAYLOAD_TOO_LARGE", "BUSINESS_RULE" ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FileView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413" : {
+            "description" : "PAYLOAD_TOO_LARGE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415" : {
+            "description" : "UNSUPPORTED_MEDIA_TYPE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422" : {
+            "description" : "BUSINESS_RULE",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -7434,6 +7585,34 @@
           }
         }
       },
+      "FileView" : {
+        "type" : "object",
+        "required" : [ "sizeBytes" ],
+        "properties" : {
+          "fileId" : {
+            "type" : "string",
+            "description" : "文件 ID，在业务接口的文件字段里引用（file_…）"
+          },
+          "contentType" : {
+            "type" : "string",
+            "description" : "识别出的文件类型"
+          },
+          "sizeBytes" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "文件大小（字节）"
+          },
+          "sha256" : {
+            "type" : "string",
+            "description" : "文件内容的 SHA-256（十六进制），可用来核对"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "时间（RFC 3339）"
+          }
+        }
+      },
       "FormFieldView" : {
         "type" : "object",
         "required" : [ "enabled", "required" ],
@@ -7448,7 +7627,7 @@
           },
           "type" : {
             "type" : "string",
-            "description" : "string 文本 / integer 整数 / enum01 是否（0 或 1）/ oss_ids 图片（神运文件 ID，逗号分隔；开放接口暂不支持上传， 建议店铺把图片字段设为非必填，需要时由店铺在神运后台补录）/ cert_ids 证书（用 skillCertIds 提交）"
+            "description" : "string 文本 / integer 整数 / enum01 是否（0 或 1）/ file_ids 图片或 PDF（先调「上传文件」拿 fileId， 这里传 fileId 数组，最多 9 个）/ cert_ids 证书（用 skillCertIds 提交）"
           },
           "enabled" : {
             "type" : "boolean",
@@ -8326,7 +8505,7 @@
           "fields" : {
             "type" : "object",
             "additionalProperties" : { },
-            "description" : "申请资料：只接受「申请表单」里登记过的 key（如 realNameInfo、wechat、jobType…）"
+            "description" : "申请资料：只接受「申请表单」里登记过的 key（如 realNameInfo、wechat、jobType…）； type 为 file_ids 的字段传 fileId 数组，如 {"
           },
           "skillCertIds" : {
             "type" : "array",
