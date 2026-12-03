@@ -1,0 +1,121 @@
+[ {
+  "code" : "store:read",
+  "group" : "店铺",
+  "description" : "读取店铺基本信息与当前应用",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ ]
+}, {
+  "code" : "members:read",
+  "group" : "会员",
+  "description" : "按手机号 / 商户用户 ID 查会员、会员资料（手机号脱敏）",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /members · 查找会员", "GET /members/{memberId} · 会员资料" ]
+}, {
+  "code" : "members:write",
+  "group" : "会员",
+  "description" : "注册会员、生成一次性登录链接",
+  "readOnly" : false,
+  "sensitive" : false,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /members · 注册会员", "POST /members/{memberId}/login-tickets · 生成一次性登录链接" ]
+}, {
+  "code" : "members:pii",
+  "group" : "会员",
+  "description" : "返回完整手机号",
+  "readOnly" : false,
+  "sensitive" : false,
+  "defaultChecked" : false,
+  "endpoints" : [ ]
+}, {
+  "code" : "assets:read",
+  "group" : "资产",
+  "description" : "储值、流水、优惠券、背包、等级；充值与退款记录；券模板",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /coupon-templates · 券模板", "GET /members/{memberId}/backpack-items · 会员背包物品", "GET /members/{memberId}/coupons · 会员优惠券", "GET /members/{memberId}/membership · 会员等级", "GET /members/{memberId}/summary · 资产摘要（给 AI 用）", "GET /members/{memberId}/wallet · 储值钱包", "GET /members/{memberId}/wallet/transactions · 储值流水", "GET /recharges · 按外部收款单号查充值", "GET /recharges/{rechargeId} · 充值详情", "GET /refunds/{refundId} · 退款详情" ]
+}, {
+  "code" : "assets:write",
+  "group" : "资产",
+  "description" : "发券 / 作废券、发背包 / 取消背包、赠送储值 / 冲销、加减成长值",
+  "readOnly" : false,
+  "sensitive" : true,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /backpack-items/{itemId}/cancel · 取消背包物品", "POST /coupons/{couponId}/void · 作废优惠券", "POST /gifts/{giftId}/reverse · 冲销赠送", "POST /members/{memberId}/backpack-items · 发背包物品", "POST /members/{memberId}/coupons · 发券", "POST /members/{memberId}/gifts · 赠送储值", "POST /members/{memberId}/growth · 加减成长值" ]
+}, {
+  "code" : "finance:write",
+  "group" : "储值",
+  "description" : "储值充值、充值退款",
+  "readOnly" : false,
+  "sensitive" : true,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /members/{memberId}/recharges · 储值充值", "POST /recharges/{rechargeId}/refunds · 充值退款" ]
+}, {
+  "code" : "catalog:read",
+  "group" : "商品",
+  "description" : "商品分类、商品、附加服务",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /categories · 商品分类", "GET /products · 商品列表", "GET /products/{productId} · 商品详情" ]
+}, {
+  "code" : "orders:read",
+  "group" : "订单",
+  "description" : "订单、抢单任务",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /match-tasks/{matchTaskId} · 抢单任务详情", "GET /orders · 查询订单", "GET /orders/{orderId} · 订单详情" ]
+}, {
+  "code" : "orders:write",
+  "group" : "订单",
+  "description" : "下单派单、取消、退款、撤回抢单任务",
+  "readOnly" : false,
+  "sensitive" : true,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /match-tasks/{matchTaskId}/cancel · 撤回抢单任务", "POST /orders · 下单派单", "POST /orders/{orderId}/cancel · 取消订单", "POST /orders/{orderId}/refunds · 订单退款" ]
+}, {
+  "code" : "companions:read",
+  "group" : "陪玩",
+  "description" : "陪玩列表 / 详情、陪玩申请、证书定义",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /companion-application-form · 陪玩申请表单", "GET /companion-applications · 陪玩申请列表", "GET /companion-applications/{applicationId} · 陪玩申请详情", "GET /companions · 陪玩列表", "GET /companions/{companionId} · 陪玩详情", "GET /skill-certs · 证书定义" ]
+}, {
+  "code" : "companions:write",
+  "group" : "陪玩",
+  "description" : "提交陪玩申请、三级审核、入驻通过、启用 / 停用、授证 / 撤证",
+  "readOnly" : false,
+  "sensitive" : false,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /companion-applications · 提交陪玩申请", "POST /companion-applications/{applicationId}/approve-entry · 入驻通过", "POST /companion-applications/{applicationId}/reviews · 审核当前阶段", "PATCH /companions/{companionId} · 启用 / 停用、标签", "POST /companions/{companionId}/certs · 授证 / 撤证" ]
+}, {
+  "code" : "sms:send",
+  "group" : "工具",
+  "description" : "短信验证码工具",
+  "readOnly" : false,
+  "sensitive" : false,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /sms-verifications · 发送短信验证码", "POST /sms-verifications/{verificationId}/verify · 校验短信验证码" ]
+}, {
+  "code" : "events:read",
+  "group" : "事件",
+  "description" : "拉取事件",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /events · 拉取事件" ]
+}, {
+  "code" : "webhooks:manage",
+  "group" : "事件",
+  "description" : "管理本应用的通知地址",
+  "readOnly" : false,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /webhooks · 通知地址列表", "POST /webhooks · 登记通知地址", "DELETE /webhooks/{webhookId} · 删除通知地址", "PATCH /webhooks/{webhookId} · 修改通知地址", "POST /webhooks/{webhookId}/rotate-secret · 轮换通知密钥", "POST /webhooks/{webhookId}/test · 发送测试事件" ]
+} ]

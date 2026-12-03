@@ -1,0 +1,126 @@
+{
+  "description": "神运开放平台签名测试向量：人和 AI 写完签名代码用它自验，SDK 单测共用同一份。所有字符串按 UTF-8。",
+  "accessKeyId": "ak_TestVector0001",
+  "secret": "sy_sk_test_4f7wZ0bq9V1sXcR2mN8kLp3TyU6eHj5aGd0oQiWv",
+  "signing": [
+    {
+      "name": "POST 带查询串、请求体和操作人",
+      "method": "POST",
+      "path": "/open/v1/members/mb_1xyz/coupons",
+      "query": "b=2&a=1&a=0",
+      "contentType": "application/json",
+      "operator": "%E5%90%89%E7%A5%A5%E7%89%A9",
+      "body": "{\"templateId\":\"ctpl_1AbC\",\"count\":1,\"outBizNo\":\"CDK-8K2D-77QX-1\",\"reason\":\"吉祥物每日互动 CDK 兑换\"}",
+      "timestamp": 1796035200,
+      "nonce": "6f1c0e2a9b7d4c3e8f0a1b2c",
+      "canonicalQuery": "a=0&a=1&b=2",
+      "bodySha256": "bdc11acc9e04d127d72abb1afb9aeb4cca2259d57ba0cda93a55371515770212",
+      "stringToSign": "SY-HMAC-SHA256\n1796035200\n6f1c0e2a9b7d4c3e8f0a1b2c\nPOST\n/open/v1/members/mb_1xyz/coupons\na=0&a=1&b=2\napplication/json\n%E5%90%89%E7%A5%A5%E7%89%A9\nbdc11acc9e04d127d72abb1afb9aeb4cca2259d57ba0cda93a55371515770212",
+      "signature": "28b289760c50699425775cb7ae69fd29189462395dd0955a84dfcbe731bb9dcf",
+      "authorization": "SY-HMAC-SHA256 Credential=ak_TestVector0001, Timestamp=1796035200, Nonce=6f1c0e2a9b7d4c3e8f0a1b2c, Signature=28b289760c50699425775cb7ae69fd29189462395dd0955a84dfcbe731bb9dcf"
+    },
+    {
+      "name": "GET 带中文和时区时间的查询串",
+      "method": "GET",
+      "path": "/open/v1/orders",
+      "query": "updatedAfter=2026-11-30T20%3A00%3A00%2B08%3A00&memberId=mb_1xyz&limit=20&q=%e4%b8%ad+x",
+      "contentType": null,
+      "operator": null,
+      "body": "",
+      "timestamp": 1796035260,
+      "nonce": "Zq3_x-9KpL2mN8vB4cR7tY1w",
+      "canonicalQuery": "limit=20&memberId=mb_1xyz&q=%E4%B8%AD%2Bx&updatedAfter=2026-11-30T20%3A00%3A00%2B08%3A00",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stringToSign": "SY-HMAC-SHA256\n1796035260\nZq3_x-9KpL2mN8vB4cR7tY1w\nGET\n/open/v1/orders\nlimit=20&memberId=mb_1xyz&q=%E4%B8%AD%2Bx&updatedAfter=2026-11-30T20%3A00%3A00%2B08%3A00\n\n\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "49c7793fafcd5fb5e20003c6e9c10d6d2a66e358d3e4b8d0790d076746cecb56",
+      "authorization": "SY-HMAC-SHA256 Credential=ak_TestVector0001, Timestamp=1796035260, Nonce=Zq3_x-9KpL2mN8vB4cR7tY1w, Signature=49c7793fafcd5fb5e20003c6e9c10d6d2a66e358d3e4b8d0790d076746cecb56"
+    },
+    {
+      "name": "GET 无查询串",
+      "method": "GET",
+      "path": "/open/v1/me",
+      "query": null,
+      "contentType": null,
+      "operator": null,
+      "body": "",
+      "timestamp": 1796035320,
+      "nonce": "0123456789abcdef",
+      "canonicalQuery": "",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stringToSign": "SY-HMAC-SHA256\n1796035320\n0123456789abcdef\nGET\n/open/v1/me\n\n\n\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "a9b2ab23061da7fd118205fbec0ff2ccbcaba8a515ca05ba87578caa9081f0cb",
+      "authorization": "SY-HMAC-SHA256 Credential=ak_TestVector0001, Timestamp=1796035320, Nonce=0123456789abcdef, Signature=a9b2ab23061da7fd118205fbec0ff2ccbcaba8a515ca05ba87578caa9081f0cb"
+    },
+    {
+      "name": "POST Content-Type 按原样签（含 charset）",
+      "method": "POST",
+      "path": "/open/v1/members/mb_1xyz/recharges",
+      "query": null,
+      "contentType": "application/json; charset=utf-8",
+      "operator": null,
+      "body": "{\"amountCents\":10000,\"channel\":\"taobao\",\"externalPaymentId\":\"TB-20261130-0001\"}",
+      "timestamp": 1796035380,
+      "nonce": "nonce_for_vector_4",
+      "canonicalQuery": "",
+      "bodySha256": "2e0edc2d1fcd1778bad7d63c01f1466bdbfb94338f02c92d8ba893162d3c24e1",
+      "stringToSign": "SY-HMAC-SHA256\n1796035380\nnonce_for_vector_4\nPOST\n/open/v1/members/mb_1xyz/recharges\n\napplication/json; charset=utf-8\n\n2e0edc2d1fcd1778bad7d63c01f1466bdbfb94338f02c92d8ba893162d3c24e1",
+      "signature": "1affe888efa839b9725f2b96e907f100e969f048ebae6416df6273525110a897",
+      "authorization": "SY-HMAC-SHA256 Credential=ak_TestVector0001, Timestamp=1796035380, Nonce=nonce_for_vector_4, Signature=1affe888efa839b9725f2b96e907f100e969f048ebae6416df6273525110a897"
+    }
+  ],
+  "canonicalQuery": [
+    {
+      "raw": "",
+      "canonical": ""
+    },
+    {
+      "raw": "b=1&&a",
+      "canonical": "a=&b=1"
+    },
+    {
+      "raw": "q=a+b%20c",
+      "canonical": "q=a%2Bb%20c"
+    },
+    {
+      "raw": "k=%e4%b8%ad",
+      "canonical": "k=%E4%B8%AD"
+    },
+    {
+      "raw": "k=%61bc",
+      "canonical": "k=abc"
+    },
+    {
+      "raw": "a=2&b=0&a=1",
+      "canonical": "a=1&a=2&b=0"
+    },
+    {
+      "raw": "a=b=c",
+      "canonical": "a=b%3Dc"
+    },
+    {
+      "raw": "x=A-z_0.~",
+      "canonical": "x=A-z_0.~"
+    },
+    {
+      "raw": "updatedAfter=2026-11-30T20%3A00%3A00%2B08%3A00",
+      "canonical": "updatedAfter=2026-11-30T20%3A00%3A00%2B08%3A00"
+    },
+    {
+      "raw": "name=小明",
+      "canonical": "name=%E5%B0%8F%E6%98%8E"
+    }
+  ],
+  "canonicalQueryInvalid": [
+    "a=%zz",
+    "a=%E4",
+    "a=%"
+  ],
+  "webhook": [
+    {
+      "secret": "whsec_3mKf9QxT2vB7nL0pR5sW8yZ1cD4gH6jA",
+      "timestamp": "1796035500",
+      "body": "{\"id\":\"evt_1AbC\",\"type\":\"order.completed\",\"apiVersion\":\"v1\",\"occurredAt\":\"2026-11-30T20:15:00+08:00\",\"source\":{\"kind\":\"system\"},\"data\":{\"orderId\":\"ord_1xyz\",\"memberId\":\"mb_1xyz\",\"status\":\"completed\",\"outOrderNo\":\"TB-1\"}}",
+      "signature": "v1=3159d685b27916d13b6319042bb4e268e3bb9de73fcdef808678080076cef010"
+    }
+  ]
+}

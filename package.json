@@ -1,0 +1,19 @@
+{
+  "name": "byteforge-docs",
+  "private": true,
+  "type": "module",
+  "description": "神运统一文档站 docs.byteforge.cn（只放对外文档）",
+  "scripts": {
+    "gen": "node scripts/gen-open.mjs",
+    "check": "node scripts/gen-open.mjs --check",
+    "dev": "npm run gen && vitepress dev",
+    "build": "npm run check && vitepress build && node scripts/llms.mjs",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "vitepress": "^1.6.4",
+    "yaml": "^2.6.1"
+  }
+}

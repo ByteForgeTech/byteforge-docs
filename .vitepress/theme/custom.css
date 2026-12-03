@@ -1,0 +1,10 @@
+:root {
+  --vp-c-brand-1: #4f46e5;
+  --vp-c-brand-2: #6366f1;
+  --vp-c-brand-3: #4338ca;
+  --vp-c-brand-soft: rgba(99, 102, 241, 0.12);
+}
+
+/* 接口参考里的字段表：首列代码不换行，说明列给足宽度 */
+.vp-doc table td:first-child code { white-space: nowrap; }
+.vp-doc table { display: table; width: 100%; }

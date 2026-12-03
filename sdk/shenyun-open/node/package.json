@@ -1,0 +1,14 @@
+{
+  "name": "@byteforge/shenyun-open",
+  "version": "1.0.0",
+  "description": "神运开放平台官方 Node.js SDK：签名、重试、错误",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "files": ["src"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "homepage": "https://docs.byteforge.cn/shenyun/open/sdk",
+  "license": "MIT"
+}

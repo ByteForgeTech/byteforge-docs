@@ -1,0 +1,11 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+# 由 scripts/gen-open.mjs 从 public/shenyun/open/*.json 生成
+shenyun/open/api/
+shenyun/open/reference/errors.md
+shenyun/open/reference/events.md
+shenyun/open/reference/scopes.md
+shenyun/open/.generated/
+public/shenyun/open/openapi.yaml
+public/shenyun/open/ai/tools.json

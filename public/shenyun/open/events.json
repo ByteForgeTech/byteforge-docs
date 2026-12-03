@@ -1,0 +1,85 @@
+[ {
+  "type" : "ping",
+  "description" : "测试事件",
+  "data" : [ "通知地址测试" ]
+}, {
+  "type" : "member.created",
+  "description" : "会员注册（任何渠道）",
+  "data" : [ "memberId", "phoneMasked", "source" ]
+}, {
+  "type" : "member.wallet_changed",
+  "description" : "储值变动（充值、消费、退款、赠送…）",
+  "data" : [ "memberId", "changeType", "amountCents", "balanceAfterCents", "transactionId" ]
+}, {
+  "type" : "companion.application.submitted",
+  "description" : "陪玩申请提交 / 驳回后重提",
+  "data" : [ "applicationId", "memberId", "externalRef", "status" ]
+}, {
+  "type" : "companion.application.stage_changed",
+  "description" : "三级审核阶段推进",
+  "data" : [ "applicationId", "memberId", "externalRef", "status", "stage" ]
+}, {
+  "type" : "companion.application.rejected",
+  "description" : "任一阶段驳回",
+  "data" : [ "applicationId", "memberId", "externalRef", "status", "rejectedStage" ]
+}, {
+  "type" : "companion.application.entry_approved",
+  "description" : "入驻通过",
+  "data" : [ "applicationId", "memberId", "companionId", "externalRef", "status" ]
+}, {
+  "type" : "companion.status_changed",
+  "description" : "陪玩启用 / 停用",
+  "data" : [ "companionId", "memberId", "enabled" ]
+}, {
+  "type" : "companion.certs_changed",
+  "description" : "陪玩证书增减",
+  "data" : [ "companionId", "memberId", "added", "removed" ]
+}, {
+  "type" : "match_task.fulfilled",
+  "description" : "抢单任务抢满并生成订单",
+  "data" : [ "matchTaskId", "orderIds", "outOrderNo" ]
+}, {
+  "type" : "match_task.timed_out",
+  "description" : "抢单任务超时无人接",
+  "data" : [ "matchTaskId", "outOrderNo" ]
+}, {
+  "type" : "match_task.cancelled",
+  "description" : "抢单任务被撤回",
+  "data" : [ "matchTaskId", "outOrderNo" ]
+}, {
+  "type" : "order.created",
+  "description" : "订单创建",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.paid",
+  "description" : "订单储值已冻结，等陪玩接单",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.dispatched",
+  "description" : "陪玩已接单（已派单）",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.in_service",
+  "description" : "订单开始服务",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.completed",
+  "description" : "订单完成",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.cancelled",
+  "description" : "订单取消",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.refunded",
+  "description" : "订单全额退款",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "order.partially_refunded",
+  "description" : "订单部分退款",
+  "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
+}, {
+  "type" : "recharge.refunded",
+  "description" : "充值被退款（含在神运后台操作的）",
+  "data" : [ "rechargeId", "memberId", "refundId", "amountCents", "externalPaymentId" ]
+} ]
