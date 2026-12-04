@@ -243,7 +243,8 @@ writeFileSync(join(root, "shenyun/open/.generated/api-list.json"), JSON.stringif
   slug: o.slug, method: o.method, path: o.path, summary: o.op.summary, scope: o.op["x-scope"] ?? null, idempotentBy: o.op["x-idempotent-by"] ?? null,
 })), null, 2));
 
-// 错误码
+// 错误码（reference/ 下全是生成文件、被 gitignore，新克隆的仓库里没有这个目录）
+mkdirSync(join(root, "shenyun/open/reference"), { recursive: true });
 const retryText = { true: "是（同一业务单号）", false: "否" };
 const errMd = ["---", "title: 错误码", "description: 全部错误码、HTTP 状态和是否可重试（由代码生成）", "---", "", "# 错误码", "",
   "错误响应统一为 `{\"error\": {\"code\", \"message\", \"requestId\", \"details\"}}`，响应头也带 `X-Sy-Error-Code`。程序按 `code` 判断，`message` 给人看。重试规则见[错误处理](../guide/errors)。", "",
