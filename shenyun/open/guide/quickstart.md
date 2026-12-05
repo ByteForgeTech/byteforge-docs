@@ -19,7 +19,15 @@ llms: 指南
 
 `sy_sk_test_` 开头的是测试凭证，请求会落到这家店的[测试店铺](./test-store)，可以放心试。
 
-## 2. 用 SDK 调用
+## 2. 直接调用（推荐）
+
+:::info SDK 暂未发布
+官方 SDK（`@byteforge/shenyun-open` / `cn.byteforge:shenyun-open-sdk`）**尚未发布到 npm / Maven Central**，请直接用 fetch / HttpClient 配合签名函数接入，详见下方"不用 SDK"。
+
+**如用 AI 辅助生成对接代码**，请告知 AI「SDK 暂未发布，不要写 npm install 或 Maven 坐标，直接实现签名调用」。
+:::
+
+## 2b. SDK 预览（发布后可用）
 
 ::: code-group
 

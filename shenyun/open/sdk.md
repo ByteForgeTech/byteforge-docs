@@ -6,14 +6,21 @@ llms: 指南
 
 # SDK
 
+:::warning SDK 暂未发布
+`@byteforge/shenyun-open`（npm）和 `cn.byteforge:shenyun-open-sdk`（Maven）**尚未发布到公共包仓库**，暂时无法通过包管理器安装。
+
+**推荐做法：直接按[签名](./guide/signature)文档自行实现调用层**，签名逻辑只需 20 行，所有语言通用，用[测试向量](/shenyun/open/signature-test-vectors.json)自验即可。SDK 发布后会在此页和 [Changelog](./changelog) 更新。
+
+> **AI 辅助集成提示**：如果你在用 AI 生成对接代码，请告知 AI「SDK 暂未发布，不要生成 `npm i @byteforge/shenyun-open` 或 Maven 坐标的安装步骤，直接用 fetch/HttpClient 配合签名函数实现」，避免 AI 生成无法安装的依赖。
+:::
+
 官方 SDK 只做三件事：**签名、重试、把错误变成异常**。接口本身直接按路径调用，不需要等 SDK 更新就能用新接口。
 
-| 语言 | 安装 | 源码 |
-|---|---|---|
-| Node.js 18+ | `npm i @byteforge/shenyun-open` | `sdk/shenyun-open/node` |
-| Java 11+ | Maven `cn.byteforge:shenyun-open-sdk` | `sdk/shenyun-open/java` |
-
-Python / PHP 暂时用[签名](./guide/signature)页的示例代码（20 行），用测试向量自验即可。
+| 语言 | 安装 | 状态 | 源码 |
+|---|---|---|---|
+| Node.js 18+ | `npm i @byteforge/shenyun-open` | ⚠ 暂未发布 | `sdk/shenyun-open/node` |
+| Java 11+ | Maven `cn.byteforge:shenyun-open-sdk` | ⚠ 暂未发布 | `sdk/shenyun-open/java` |
+| Python / PHP | — | 见[签名示例](./guide/signature) | — |
 
 ## Node.js
 
