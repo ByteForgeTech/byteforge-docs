@@ -114,6 +114,11 @@
   "message" : "业务规则不满足",
   "retryable" : false
 }, {
+  "code" : "ADDITIONAL_SERVICE_INVALID",
+  "status" : 422,
+  "message" : "所选附加服务违反类型上限或互斥规则",
+  "retryable" : false
+}, {
   "code" : "RATE_LIMITED",
   "status" : 429,
   "message" : "调用太频繁",
