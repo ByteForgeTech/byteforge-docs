@@ -5,7 +5,7 @@
   "description": "神运统一文档站 docs.byteforge.cn（只放对外文档）",
   "scripts": {
     "gen": "node scripts/gen-open.mjs",
-    "check": "node scripts/gen-open.mjs --check",
+    "check": "node scripts/gen-open.mjs --check && node public/shenyun/open/cashier-demo.mjs demo",
     "dev": "npm run gen && vitepress dev",
     "build": "npm run check && vitepress build && node scripts/llms.mjs",
     "preview": "vitepress preview"

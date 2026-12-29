@@ -33,6 +33,8 @@
     "name" : "会员"
   }, {
     "name" : "储值"
+  }, {
+    "name" : "收银台"
   } ],
   "paths" : {
     "/backpack-items/{itemId}/cancel" : {
@@ -443,7 +445,7 @@
       "post" : {
         "operationId" : "CompanionApplications_submit",
         "summary" : "提交陪玩申请",
-        "description" : "提交后进入「招募审核中」。必填字段按店铺配置校验；`fields` 里出现表单之外的 key 直接拒绝。\n驳回后重新提交也用这个接口（新的 `externalRef`），会回到被驳回的那个阶段继续审。已是陪玩的会员不能再申请（409）。\n\n**权限范围**：`companions:write`\n\n**幂等单号**：`externalRef`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "提交后进入「招募审核中」。必填字段按店铺配置校验；`fields` 里出现表单之外的 key 直接拒绝。\n驳回后重新提交也用这个接口（新的 `externalRef`），会回到被驳回的那个阶段继续审。已是陪玩的会员不能再申请（409）。\n\n**权限范围**：`companions:write`\n\n**幂等单号**：`externalRef`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "陪玩入驻" ],
         "x-scope" : "companions:write",
         "x-idempotent-by" : "externalRef",
@@ -1718,7 +1720,7 @@
       "get" : {
         "operationId" : "Events_list",
         "summary" : "拉取事件",
-        "description" : "按事件 ID 升序返回本店最近 7 天的事件（与 Webhook 推送的载荷完全相同）。\n第一次不传 `after`；之后把上一页最后一个事件的 `id` 作为 `after` 继续拉。`types` 逗号分隔，可选。\n\n**权限范围**：`events:read`",
+        "description" : "按事件 ID 升序返回本店最近 7 天的事件（与 Webhook 推送的载荷完全相同）。收银台到账与退款仅对建单应用可见。\n第一次不传 `after`；之后把上一页最后一个事件的 `id` 作为 `after` 继续拉。`types` 逗号分隔，可选。\n\n**权限范围**：`events:read`",
         "tags" : [ "事件" ],
         "x-scope" : "events:read",
         "parameters" : [ {
@@ -2483,7 +2485,7 @@
           "name" : "phone",
           "in" : "query",
           "required" : false,
-          "description" : "按手机号查（11 位）",
+          "description" : "按完整手机号查（境外号码保留 + 区号）",
           "schema" : {
             "type" : "string"
           }
@@ -2583,7 +2585,7 @@
       "post" : {
         "operationId" : "Members_create",
         "summary" : "注册会员",
-        "description" : "注册老板身份的会员。`phone`、`externalUserRef` 至少给一个。\n手机号或 `externalUserRef` 已对应本店会员时直接返回该会员，`created: false`（同一个请求可以放心重试）。\n只会建老板，不会授予员工或陪玩角色；陪玩身份请走「陪玩申请」。\n\n**权限范围**：`members:write`\n\n**幂等单号**：`phone / externalUserRef`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "注册老板身份的会员。`phone`、`externalUserRef` 至少给一个。\n手机号或 `externalUserRef` 已对应本店会员时直接返回该会员，`created: false`（同一个请求可以放心重试）。\n只会建老板，不会授予员工或陪玩角色；陪玩身份请走「陪玩申请」。\n\n**权限范围**：`members:write`\n\n**幂等单号**：`phone / externalUserRef`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "会员" ],
         "x-scope" : "members:write",
         "x-idempotent-by" : "phone / externalUserRef",
@@ -2946,7 +2948,7 @@
       "post" : {
         "operationId" : "AssetGrants_issueBackpackItems",
         "summary" : "发背包物品",
-        "description" : "背包没有物品目录：每件物品由你给名称、描述、图片、有效期（线下核销）。一次 1~20 件。\n来源记为「开放平台」，到账通知照常发给会员。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "背包没有物品目录：每件物品由你给名称、描述、图片、有效期（线下核销）。一次 1~20 件。\n来源记为「开放平台」，到账通知照常发给会员。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "x-idempotent-by" : "outBizNo",
@@ -3237,7 +3239,7 @@
       "post" : {
         "operationId" : "AssetGrants_issueCoupons",
         "summary" : "发券",
-        "description" : "按券模板给会员发 1~20 张券。走模板的有效期规则，**不受模板「每人限领」约束**（领取规则由你自己的系统决定），\n仍受模板总库存约束。超时或 5xx 时用同一个 `outBizNo` 重试，不会重复发。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "按券模板给会员发 1~20 张券。走模板的有效期规则，**不受模板「每人限领」约束**（领取规则由你自己的系统决定），\n仍受模板总库存约束。超时或 5xx 时用同一个 `outBizNo` 重试，不会重复发。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "x-idempotent-by" : "outBizNo",
@@ -3390,7 +3392,7 @@
       "post" : {
         "operationId" : "AssetGrants_gift",
         "summary" : "赠送储值",
-        "description" : "给会员赠送储值（固定进储值钱包，记店铺营销支出）。受店铺为应用设置的「每日赠送上限」和「单笔上限」约束，\n超出返回 409 `DAILY_LIMIT_EXCEEDED`。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "给会员赠送储值（固定进储值钱包，记店铺营销支出）。受店铺为应用设置的「每日赠送上限」和「单笔上限」约束，\n超出返回 409 `DAILY_LIMIT_EXCEEDED`。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "x-idempotent-by" : "outBizNo",
@@ -3543,7 +3545,7 @@
       "post" : {
         "operationId" : "AssetGrants_growth",
         "summary" : "加减成长值",
-        "description" : "`delta` 正数加、负数减（不能为 0）。会触发等级重算。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "`delta` 正数加、负数减（不能为 0）。会触发等级重算。\n\n**权限范围**：`assets:write`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "x-idempotent-by" : "outBizNo",
@@ -3940,7 +3942,7 @@
       "post" : {
         "operationId" : "Recharges_recharge",
         "summary" : "储值充值",
-        "description" : "外部平台（淘宝、闲鱼、抖音、线下……）收到钱后，把钱充进会员的神运储值。\n`channel + externalPaymentId` 在本店唯一，重复请求返回首次的充值。入账资金账户取店铺在应用设置里选的「开放平台充值入账账户」。\n受店铺设置的「每日充值上限」「单笔上限」约束。\n\n**权限范围**：`finance:write`\n\n**幂等单号**：`channel + externalPaymentId`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "外部平台（淘宝、闲鱼、抖音、线下……）收到钱后，把钱充进会员的神运储值。\n`channel + externalPaymentId` 在本店唯一，重复请求返回首次的充值。入账资金账户取店铺在应用设置里选的「开放平台充值入账账户」。\n受店铺设置的「每日充值上限」「单笔上限」约束。\n\n**权限范围**：`finance:write`\n\n**幂等单号**：`channel + externalPaymentId`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "储值" ],
         "x-scope" : "finance:write",
         "x-idempotent-by" : "channel + externalPaymentId",
@@ -4566,7 +4568,7 @@
       "post" : {
         "operationId" : "Orders_create",
         "summary" : "下单派单",
-        "description" : "用会员储值下单。储值（含授信）不够返回 409 `INSUFFICIENT_BALANCE`，订单不会创建——淘宝 / 闲鱼等外部收款请先调「储值充值」。\n- `dispatch.mode = designated`：指定陪玩（与后台客服派单同一条路径），立即返回订单（状态 `paid`，等陪玩接单）；\n- `dispatch.mode = hall`：发抢单大厅，返回 `matchTask`；陪玩抢满后生成订单，推送 `match_task.fulfilled`。\n价格由神运按商品和价格方案计算，与 App 下单一致；`couponId` 可用会员的一张券。\n\n**权限范围**：`orders:write`\n\n**幂等单号**：`outOrderNo`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "用会员储值下单。储值（含授信）不够返回 409 `INSUFFICIENT_BALANCE`，订单不会创建——淘宝 / 闲鱼等外部收款请先调「储值充值」。\n- `dispatch.mode = designated`：指定陪玩（与后台客服派单同一条路径），立即返回订单（状态 `paid`，等陪玩接单）；\n- `dispatch.mode = hall`：发抢单大厅，返回 `matchTask`；陪玩抢满后生成订单，推送 `match_task.fulfilled`。\n价格由神运按商品和价格方案计算，与 App 下单一致；`couponId` 可用会员的一张券。\n\n**权限范围**：`orders:write`\n\n**幂等单号**：`outOrderNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "订单" ],
         "x-scope" : "orders:write",
         "x-idempotent-by" : "outOrderNo",
@@ -4963,7 +4965,7 @@
       "post" : {
         "operationId" : "Orders_refund",
         "summary" : "订单退款",
-        "description" : "按订单当前状态自动走后台现有路径，你不需要关心中间状态：\n- 还没完成的订单：整单取消，冻结 / 已付的储值退回（只能全额，`amountCents` 不传或等于订单金额）；\n- 已完成的订单：同意退款；`amountCents` 不传 = 全额（订单变为已退款），传了 = 部分退款（订单保留），陪玩分成从工资扣回。\n钱一律回到会员储值。要把钱退回外部平台，再调「充值退款」。\n\n**权限范围**：`orders:write`\n\n**幂等单号**：`outRefundNo`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "按订单当前状态自动走后台现有路径，你不需要关心中间状态：\n- 还没完成的订单：整单取消，冻结 / 已付的储值退回（只能全额，`amountCents` 不传或等于订单金额）；\n- 已完成的订单：同意退款；`amountCents` 不传 = 全额（订单变为已退款），传了 = 部分退款（订单保留），陪玩分成从工资扣回。\n钱一律回到会员储值。要把钱退回外部平台，再调「充值退款」。\n\n**权限范围**：`orders:write`\n\n**幂等单号**：`outRefundNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "订单" ],
         "x-scope" : "orders:write",
         "x-idempotent-by" : "outRefundNo",
@@ -5071,6 +5073,350 @@
           },
           "422" : {
             "description" : "BUSINESS_RULE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payment-orders" : {
+      "get" : {
+        "operationId" : "PaymentOrders_findPaymentOrder",
+        "summary" : "按业务单号查在线充值",
+        "description" : "创建响应丢失时按 outBizNo 查询。需要取回支付链接时以完全相同的请求重试创建。\n\n**权限范围**：`payments:read`",
+        "tags" : [ "收银台" ],
+        "x-scope" : "payments:read",
+        "parameters" : [ {
+          "name" : "outBizNo",
+          "in" : "query",
+          "required" : true,
+          "description" : "按本应用创建支付单时的业务单号查",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "x-errors" : [ "NOT_FOUND" ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentOrderView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "NOT_FOUND",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "operationId" : "PaymentOrders_createPaymentOrder",
+        "summary" : "创建在线充值支付单",
+        "description" : "神运收款并为指定会员充值。将用户引导至 cashierUrl，凭到账事件或查单结果结算，切勿再调用储值充值。每笔新单占用当日充值额度，未付及退款不返还额度。\n\n**权限范围**：`payments:create`\n\n**幂等单号**：`outBizNo`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "tags" : [ "收银台" ],
+        "x-scope" : "payments:create",
+        "x-idempotent-by" : "outBizNo",
+        "requestBody" : {
+          "required" : true,
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreatePaymentOrder"
+              }
+            }
+          }
+        },
+        "x-errors" : [ "NOT_FOUND", "OUT_BIZ_NO_CONFLICT", "DAILY_LIMIT_EXCEEDED", "BUSINESS_RULE" ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentOrderView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "NOT_FOUND",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "OUT_BIZ_NO_CONFLICT / DAILY_LIMIT_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413" : {
+            "description" : "PAYLOAD_TOO_LARGE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415" : {
+            "description" : "UNSUPPORTED_MEDIA_TYPE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422" : {
+            "description" : "BUSINESS_RULE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payment-orders/{paymentId}" : {
+      "get" : {
+        "operationId" : "PaymentOrders_getPaymentOrder",
+        "summary" : "查询在线充值支付单",
+        "description" : "仅返回本应用的订单。按到账本金减累计成功退款金额对账。\n\n**权限范围**：`payments:read`",
+        "tags" : [ "收银台" ],
+        "x-scope" : "payments:read",
+        "parameters" : [ {
+          "name" : "paymentId",
+          "in" : "path",
+          "required" : true,
+          "description" : "收银台支付单 ID（pmt_…）",
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^pmt_[1-9][0-9A-Za-z]{22}$"
+          }
+        } ],
+        "x-errors" : [ "NOT_FOUND" ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentOrderView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "NOT_FOUND",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -5538,7 +5884,7 @@
       "post" : {
         "operationId" : "Recharges_refund",
         "summary" : "充值退款",
-        "description" : "把充值退掉：可部分退、可多次退，每次用一个新的 `externalRefundId`。生成冲正流水、回写原充值的已退金额；\n全额退款会自动冲销这笔充值带来的返利。会员储值不够退（钱已经花掉）时默认 409 `INSUFFICIENT_BALANCE`，\n`details.availableCents` 给出当前可用储值；通常先退订单（钱回储值）再退充值，确认要扣成负数时传 `allowNegative: true`。\n\n**权限范围**：`finance:write`\n\n**幂等单号**：`externalRefundId`。同号同参数重复请求返回首次结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "description" : "把充值退掉：可部分退、可多次退，每次用一个新的 `externalRefundId`。生成冲正流水、回写原充值的已退金额；\n全额退款会自动冲销这笔充值带来的返利。会员储值不够退（钱已经花掉）时默认 409 `INSUFFICIENT_BALANCE`，\n`details.availableCents` 给出当前可用储值；通常先退订单（钱回储值）再退充值，确认要扣成负数时传 `allowNegative: true`。\n\n**权限范围**：`finance:write`\n\n**幂等单号**：`externalRefundId`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
         "tags" : [ "储值" ],
         "x-scope" : "finance:write",
         "x-idempotent-by" : "externalRefundId",
@@ -5884,7 +6230,7 @@
       "post" : {
         "operationId" : "Sms_send",
         "summary" : "发送短信验证码",
-        "description" : "限频：同手机号 1 次/分钟、10 次/天；同应用 30 次/分钟、2000 次/天。验证码 5 分钟过期，错 5 次作废。测试凭证不真发，验证码固定为 246810。\n\n**权限范围**：`sms:send`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "限频：同手机号 60 秒 1 次、滚动 60 分钟 10 次、北京时间自然日 20 次；同应用 30 次/分钟、2000 次/天。验证码 5 分钟过期，错 5 次作废。测试凭证不真发，验证码固定为 246810。\n\n**权限范围**：`sms:send`\n\n**幂等**：本身幂等，重复调用结果相同。",
         "tags" : [ "工具" ],
         "x-scope" : "sms:send",
         "requestBody" : {
@@ -7345,8 +7691,7 @@
         "properties" : {
           "phone" : {
             "type" : "string",
-            "pattern" : "^(?:^1\\d{10}$)$",
-            "description" : "手机号（11 位中国大陆手机号）"
+            "description" : "手机号（大陆 11 位，其他支持地区使用 +国家或地区码和号码）"
           },
           "externalUserRef" : {
             "type" : "string",
@@ -7414,6 +7759,35 @@
             "type" : "string",
             "maxLength" : 200,
             "description" : "备注"
+          }
+        }
+      },
+      "CreatePaymentOrder" : {
+        "type" : "object",
+        "required" : [ "outBizNo", "memberId", "amountCents" ],
+        "properties" : {
+          "outBizNo" : {
+            "type" : "string",
+            "minLength" : 1,
+            "maxLength" : 64,
+            "description" : "本应用唯一业务单号，重试时原样发送"
+          },
+          "memberId" : {
+            "type" : "string",
+            "minLength" : 1,
+            "description" : "到账会员的开放 ID，不能传陪玩 ID（mb_…）"
+          },
+          "amountCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "minimum" : 1,
+            "maximum" : 1000000000,
+            "description" : "支付本金，单位人民币分"
+          },
+          "returnUrl" : {
+            "type" : "string",
+            "maxLength" : 1024,
+            "description" : "可选的浏览器返回页，须与应用登记的 HTTPS 地址完全相同"
           }
         }
       },
@@ -8168,6 +8542,83 @@
           }
         }
       },
+      "PaymentOrderView" : {
+        "type" : "object",
+        "required" : [ "amountCents", "refundedCents" ],
+        "properties" : {
+          "paymentId" : {
+            "type" : "string",
+            "description" : "收银台支付单 ID（pmt_…）"
+          },
+          "outBizNo" : {
+            "type" : "string",
+            "description" : "商户业务单号（幂等键，1~64 位可见 ASCII；失败用同一个单号重试）"
+          },
+          "memberId" : {
+            "type" : "string",
+            "description" : "会员 ID（mb_…）"
+          },
+          "amountCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "金额（分）"
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "pending 可支付、processing 处理中、succeeded 已到账、closed 已关闭、partially_refunded 部分退、refunded 全退"
+          },
+          "cashierUrl" : {
+            "type" : "string",
+            "description" : "创建时及同参重试返回的临时支付链接，查单不返回"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "截止发起新支付的时间，已发起的支付仍须查单确认"
+          },
+          "rechargeId" : {
+            "type" : "string",
+            "description" : "钱包入账流水，未到账为空（rc_…）"
+          },
+          "creditedAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "钱包实际入账时间，未到账为空"
+          },
+          "refundedCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "成功退款累计本金，单位分"
+          },
+          "refunds" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PaymentRefundView"
+            },
+            "description" : "按流水时间排列的成功退款明细，未退款时为空数组"
+          }
+        }
+      },
+      "PaymentRefundView" : {
+        "type" : "object",
+        "required" : [ "refundAmountCents" ],
+        "properties" : {
+          "refundId" : {
+            "type" : "string",
+            "description" : "充值退款 ID（rf_…）"
+          },
+          "refundAmountCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "本次成功退回的本金，单位分"
+          },
+          "refundedAt" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "钱包退款流水时间"
+          }
+        }
+      },
       "PingResult" : {
         "type" : "object",
         "properties" : {
@@ -8457,7 +8908,7 @@
           "phone" : {
             "type" : "string",
             "minLength" : 1,
-            "description" : "手机号（11 位中国大陆手机号）"
+            "description" : "手机号（大陆 11 位，其他支持地区使用 +国家或地区码和号码）"
           },
           "scene" : {
             "type" : "string",
@@ -8655,7 +9106,7 @@
           },
           "phone" : {
             "type" : "string",
-            "description" : "手机号（11 位中国大陆手机号）"
+            "description" : "手机号（大陆 11 位，其他支持地区使用 +国家或地区码和号码）"
           },
           "memberId" : {
             "type" : "string",

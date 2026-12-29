@@ -1,4 +1,20 @@
 [ {
+  "code" : "payments:create",
+  "group" : "收银台",
+  "description" : "创建在线充值支付单，实际付款后入账",
+  "readOnly" : false,
+  "sensitive" : true,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /payment-orders · 创建在线充值支付单" ]
+}, {
+  "code" : "payments:read",
+  "group" : "收银台",
+  "description" : "查询本应用的在线充值支付单和退款",
+  "readOnly" : true,
+  "sensitive" : false,
+  "defaultChecked" : true,
+  "endpoints" : [ "GET /payment-orders · 按业务单号查在线充值", "GET /payment-orders/{paymentId} · 查询在线充值支付单" ]
+}, {
   "code" : "store:read",
   "group" : "店铺",
   "description" : "读取店铺基本信息与当前应用",

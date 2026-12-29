@@ -8,5 +8,6 @@ shenyun/open/reference/events.md
 shenyun/open/reference/scopes.md
 shenyun/open/.generated/
 public/shenyun/open/openapi.yaml
+public/shenyun/open/shenyun-open.mjs
 public/shenyun/open/ai/tools.json
 /.idea/

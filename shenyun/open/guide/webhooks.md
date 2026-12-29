@@ -8,9 +8,11 @@ llms: 指南
 
 店里发生的变化（订单状态、储值变动、陪玩申请推进……）会实时 POST 到你登记的地址。所有事件类型见[事件类型](../reference/events)。
 
+[统一收银台](../recipes/cashier)请订阅 `recharge.succeeded` 和 `recharge.refunded`。收银台事件仅发给建单应用，补拉同样受限。原有开放储值接口退款也会使用后一个事件名，请先检查 `data.paymentId`，再按本地订单查单核对。 内部充值、旧开放充值页付款及其退款不触发收银台通知，也不通过 `member.wallet_changed` 或 `recharge.refunded` 广播。
+
 ## 登记地址
 
-两种方式：店长在后台「开放平台 → 应用 → 通知地址」里填；或者你用 `webhooks:manage` 权限调 [`POST /webhooks`](../api/webhooks-create)：
+应用服务端用 `webhooks:manage` 权限调用 [`POST /webhooks`](../api/webhooks-create) 登记地址。店长在后台「开放平台 → 通知与投递」查看地址、启停或重放。
 
 ```js
 const wh = await client.post("/webhooks", {
@@ -56,7 +58,7 @@ X-Sy-Signature = "v1=" + lowercase_hex( HMAC-SHA256( key = whsec 的 UTF-8 字�
 ```js [Node.js（Express）]
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-app.post("/sy-webhook", express.raw({ type: "application/json" }), (req, res) => {
+app.post("/sy-webhook", express.raw({ type: "application/json" }), async (req, res) => {
   const ts = req.get("X-Sy-Timestamp");
   const expected = "v1=" + createHmac("sha256", process.env.SY_WHSEC).update(`${ts}.`).update(req.body).digest("hex");
   const ok = (req.get("X-Sy-Signature") ?? "").split(",")
@@ -64,8 +66,8 @@ app.post("/sy-webhook", express.raw({ type: "application/json" }), (req, res) =>
   if (!ok || Math.abs(Date.now() / 1000 - Number(ts)) > 300) return res.sendStatus(401);
 
   const event = JSON.parse(req.body);
-  res.sendStatus(200);                 // 先回 2xx
-  queue.push(event);                   // 再异步处理（按 event.id 去重）
+  await queue.push(event);             // 持久化入队，消费者按 event.id 去重
+  res.sendStatus(200);                 // 入队成功再确认
 });
 ```
 
@@ -99,14 +101,15 @@ def verify(whsec: str, timestamp: str, raw_body: bytes, signature_header: str) -
 ## 响应与重试
 
 - **5 秒内返回任意 2xx** 视为成功；响应体会被忽略。耗时的处理请放到队列里异步做。
-- 失败（非 2xx、超时、连接失败）按 10 秒、30 秒、2 分、10 分、30 分、1 小时、3 小时、6 小时、12 小时、24 小时重试，约 2 天后放弃，店长可以在后台「投递记录」里手动重发。
+- **收银台支付单**的到账和退款事件（含 `data.paymentId`）按每个订阅地址最多自动投递 3 次。首次投递在钱包入账或退款提交并生成事件后异步发出。非 2xx、超时或连接失败时，第一次失败后等 10 秒，第二次失败后再等 30 秒，成功即停。到期任务每 5 秒扫描，繁忙或熔断时会推迟。第三次仍失败则标为 `DEAD`，用[查单](../recipes/cashier)补偿或请店长手动重放。
+- **其他事件**失败（非 2xx、超时、连接失败）按 10 秒、30 秒、2 分、10 分、30 分、1 小时、3 小时、6 小时、12 小时、24 小时重试，约 2 天后放弃，店长可以在后台「投递记录」里手动重发。
 - 一个地址连续失败 20 次会暂停 5 分钟只发探测；**连续 3 天全部失败自动停用**（`status: auto_disabled`）并提醒店长，修好后 `PATCH /webhooks/{id}` 传 `enabled: true` 重新启用。
 - 同一个事件重试时 `id` 不变——**按 `id` 去重**。
 - **不保证顺序**：可能先收到 `order.completed` 再收到 `order.dispatched`。需要准确状态时以事件里的 `status` 加 `occurredAt` 判断，或回查详情接口。
 
 ## 拉取（备用）
 
-没有公网地址，或者想补齐漏掉的事件：[`GET /events`](../api/events-list) 返回本店最近 7 天的事件，载荷与推送的完全相同。
+没有公网地址，或者想补齐漏掉的事件：[`GET /events`](../api/events-list) 返回本应用可见的本店最近 7 天事件，载荷与推送的完全相同。
 
 ```js
 let after = loadCheckpoint();

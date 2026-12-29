@@ -17,12 +17,13 @@ llms: 指南
 | 发券 / 发背包 / 赠送储值 / 加减成长值 | `outBizNo` |
 | 下单 | `outOrderNo` |
 | 订单退款 | `outRefundNo` |
-| 储值充值 | `channel` + `externalPaymentId` |
+| [收银台建单](../recipes/cashier) | `outBizNo`，2xx 只表示已建单，到账状态另查 |
+| 外部已收款的储值充值 | `channel` + `externalPaymentId` |
 | 充值退款 | `externalRefundId` |
 | 提交陪玩申请 | `externalRef` |
 | 注册会员 | `phone` / `externalUserRef`（已存在直接返回） |
 
-单号 1~64 位可见 ASCII，**在本应用内唯一**（充值是本店唯一），永久有效——用过的单号永远代表那一次操作。用你业务里天然唯一的东西：CDK 码、淘宝订单号、退款单号、招聘单号。
+单号 1~64 位可见 ASCII，**在本应用内唯一**。外部已收款的储值充值按店铺去重。单号永久有效，用过的单号永远代表那一次操作。
 
 ## 三种结果
 

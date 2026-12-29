@@ -12,7 +12,7 @@
     },
     "type" : {
       "type" : "string",
-      "enum" : [ "ping", "member.created", "member.wallet_changed", "companion.application.submitted", "companion.application.stage_changed", "companion.application.rejected", "companion.application.entry_approved", "companion.status_changed", "companion.certs_changed", "match_task.fulfilled", "match_task.timed_out", "match_task.cancelled", "order.created", "order.paid", "order.dispatched", "order.in_service", "order.completed", "order.cancelled", "order.refunded", "order.partially_refunded", "recharge.refunded" ]
+      "enum" : [ "ping", "member.created", "member.wallet_changed", "companion.application.submitted", "companion.application.stage_changed", "companion.application.rejected", "companion.application.entry_approved", "companion.status_changed", "companion.certs_changed", "match_task.fulfilled", "match_task.paused", "match_task.timed_out", "match_task.cancelled", "order.created", "order.paid", "order.dispatched", "order.in_service", "order.completed", "order.cancelled", "order.refunded", "order.partially_refunded", "recharge.succeeded", "recharge.refunded" ]
     },
     "apiVersion" : {
       "const" : "v1"
@@ -333,6 +333,29 @@
     "if" : {
       "properties" : {
         "type" : {
+          "const" : "match_task.paused"
+        }
+      }
+    },
+    "then" : {
+      "properties" : {
+        "data" : {
+          "type" : "object",
+          "properties" : {
+            "matchTaskId" : {
+              "type" : [ "string", "null" ]
+            },
+            "outOrderNo" : {
+              "type" : [ "string", "null" ]
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "if" : {
+      "properties" : {
+        "type" : {
           "const" : "match_task.timed_out"
         }
       }
@@ -611,6 +634,41 @@
     "if" : {
       "properties" : {
         "type" : {
+          "const" : "recharge.succeeded"
+        }
+      }
+    },
+    "then" : {
+      "properties" : {
+        "data" : {
+          "type" : "object",
+          "properties" : {
+            "paymentId" : {
+              "type" : [ "string", "null" ]
+            },
+            "outBizNo" : {
+              "type" : [ "string", "null" ]
+            },
+            "rechargeId" : {
+              "type" : [ "string", "null" ]
+            },
+            "memberId" : {
+              "type" : [ "string", "null" ]
+            },
+            "amountCents" : {
+              "type" : [ "integer", "null" ]
+            },
+            "creditedAt" : {
+              "type" : [ "string", "null" ]
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "if" : {
+      "properties" : {
+        "type" : {
           "const" : "recharge.refunded"
         }
       }
@@ -633,6 +691,21 @@
               "type" : [ "integer", "null" ]
             },
             "externalPaymentId" : {
+              "type" : [ "string", "null" ]
+            },
+            "paymentId" : {
+              "type" : [ "string", "null" ]
+            },
+            "outBizNo" : {
+              "type" : [ "string", "null" ]
+            },
+            "refundAmountCents" : {
+              "type" : [ "integer", "null" ]
+            },
+            "refundedCents" : {
+              "type" : [ "integer", "null" ]
+            },
+            "refundedAt" : {
               "type" : [ "string", "null" ]
             }
           }

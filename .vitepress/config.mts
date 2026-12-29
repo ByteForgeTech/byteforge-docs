@@ -22,6 +22,7 @@ const openSidebar = [
     { text: "安全清单", link: "/shenyun/open/guide/security" },
   ] },
   { text: "场景教程", items: [
+    { text: "统一收银台 · 给指定会员充值", link: "/shenyun/open/recipes/cashier" },
     { text: "官网吉祥物查资产", link: "/shenyun/open/recipes/mascot-assets" },
     { text: "CDK 兑换发券 / 发背包", link: "/shenyun/open/recipes/cdk" },
     { text: "自建陪玩入驻", link: "/shenyun/open/recipes/companion-onboarding" },

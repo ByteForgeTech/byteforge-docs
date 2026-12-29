@@ -33,6 +33,10 @@ npm run build     # 产物在 .vitepress/dist
 
 接口示例默认按 Schema 自动生成；需要更真实的示例时写进 `shenyun/open/examples.json`（键是 operationId，值 `{request, response, query}`），同样会被 Schema 校验。
 
+## 收银台示例
+
+`npm run check` 同步 Node SDK 源文件到 `public/shenyun/open/shenyun-open.mjs`，并离线运行 `cashier-demo.mjs demo`。教程在 `shenyun/open/recipes/cashier.md`。发布时保留这两个 .mjs 文件，按 JavaScript 类型提供下载。
+
 ## 部署
 
 `.vitepress/dist` 整体上传到 OBS；`llms*.txt`、`*.json`、`*.md` 设 5 分钟缓存。与各产品后端互不依赖，单独发布。

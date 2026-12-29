@@ -8,7 +8,7 @@
   "data" : [ "memberId", "phoneMasked", "source" ]
 }, {
   "type" : "member.wallet_changed",
-  "description" : "储值变动（充值、消费、退款、赠送…）",
+  "description" : "储值变动（消费、赠送、开放储值接口等），不广播内部充值、收银台充值及其退款",
   "data" : [ "memberId", "changeType", "amountCents", "balanceAfterCents", "transactionId" ]
 }, {
   "type" : "companion.application.submitted",
@@ -38,6 +38,10 @@
   "type" : "match_task.fulfilled",
   "description" : "抢单任务抢满并生成订单",
   "data" : [ "matchTaskId", "orderIds", "outOrderNo" ]
+}, {
+  "type" : "match_task.paused",
+  "description" : "匹配已暂停",
+  "data" : [ "matchTaskId", "outOrderNo" ]
 }, {
   "type" : "match_task.timed_out",
   "description" : "抢单任务超时无人接",
@@ -79,7 +83,11 @@
   "description" : "订单部分退款",
   "data" : [ "orderId", "memberId", "status", "outOrderNo" ]
 }, {
+  "type" : "recharge.succeeded",
+  "description" : "本应用收银台充值已入账",
+  "data" : [ "paymentId", "outBizNo", "rechargeId", "memberId", "amountCents", "creditedAt" ]
+}, {
   "type" : "recharge.refunded",
-  "description" : "充值被退款（含在神运后台操作的）",
-  "data" : [ "rechargeId", "memberId", "refundId", "amountCents", "externalPaymentId" ]
+  "description" : "开放储值或收银台充值退款，不含内部充值退款。收银台单仅向发起应用提供支付单号、业务单号和累计已退金额",
+  "data" : [ "rechargeId", "memberId", "refundId", "amountCents", "externalPaymentId", "paymentId", "outBizNo", "refundAmountCents", "refundedCents", "refundedAt" ]
 } ]

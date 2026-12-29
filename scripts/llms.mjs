@@ -34,7 +34,7 @@ function parse(file) {
   const rel = relative(root, file).replace(/\\/g, "/");
   const base = "/" + rel.replace(/index\.md$/, "").replace(/\.md$/, "");
   text = text.replace(/\]\((\.{1,2}\/[^)#\s]*|\/shenyun\/[^)#\s]*)(#[^)\s]*)?\)/g, (all, href, hash = "") => {
-    if (/\.(json|txt|yaml)$/.test(href)) return `](${SITE}${href.startsWith("/") ? href : new URL(href, SITE + base).pathname}${hash})`;
+    if (/\.(json|txt|yaml|mjs)$/.test(href)) return `](${SITE}${href.startsWith("/") ? href : new URL(href, SITE + base).pathname}${hash})`;
     const abs = href.startsWith("/") ? href : new URL(href, SITE + (base.endsWith("/") ? base : base + "/../x")).pathname;
     const clean = abs.endsWith("/") ? abs + "index" : abs;
     return `](${SITE}${clean}.md${hash})`;

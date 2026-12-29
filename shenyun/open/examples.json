@@ -1,4 +1,58 @@
 {
+  "PaymentOrders_createPaymentOrder": {
+    "request": {
+      "outBizNo": "RANK-20261229-0001",
+      "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
+      "amountCents": 10000,
+      "returnUrl": "https://rank.example.com/result"
+    },
+    "response": {
+      "paymentId": "pmt_1OZ8rW1CsSxbj8pdWKt0LPv",
+      "outBizNo": "RANK-20261229-0001",
+      "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
+      "amountCents": 10000,
+      "expiresAt": "2026-12-29T20:30:00+08:00",
+      "refundedCents": 0,
+      "refunds": [],
+      "status": "pending",
+      "cashierUrl": "https://shop.example.com/app/src/sub/me/me/cashier?ticket=BnVdRAwkJ7q3memr4wXvb89aJd60tPqzTzbWE6v7L6h"
+    }
+  },
+  "PaymentOrders_findPaymentOrder": {
+    "query": "outBizNo=RANK-20261229-0001",
+    "response": {
+      "paymentId": "pmt_1OZ8rW1CsSxbj8pdWKt0LPv",
+      "outBizNo": "RANK-20261229-0001",
+      "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
+      "amountCents": 10000,
+      "expiresAt": "2026-12-29T20:30:00+08:00",
+      "refundedCents": 0,
+      "refunds": [],
+      "status": "succeeded",
+      "rechargeId": "rc_1qBBpfxbnLlLiHX5I50ot4F",
+      "creditedAt": "2026-12-29T20:02:00+08:00"
+    }
+  },
+  "PaymentOrders_getPaymentOrder": {
+    "response": {
+      "paymentId": "pmt_1OZ8rW1CsSxbj8pdWKt0LPv",
+      "outBizNo": "RANK-20261229-0001",
+      "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
+      "amountCents": 10000,
+      "expiresAt": "2026-12-29T20:30:00+08:00",
+      "refundedCents": 2000,
+      "refunds": [
+        {
+          "refundId": "rf_161vntLuY8XSN70rYwqa6sk",
+          "refundAmountCents": 2000,
+          "refundedAt": "2026-12-29T20:15:00+08:00"
+        }
+      ],
+      "status": "partially_refunded",
+      "rechargeId": "rc_1qBBpfxbnLlLiHX5I50ot4F",
+      "creditedAt": "2026-12-29T20:02:00+08:00"
+    }
+  },
   "Files_upload": {
     "query": "filename=idcard.jpg",
     "response": {

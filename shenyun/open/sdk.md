@@ -6,6 +6,8 @@ llms: 指南
 
 # SDK
 
+Node.js 18+ 可直接下载[官方 SDK 源文件](/shenyun/open/shenyun-open.mjs)，与[收银台示例](./recipes/cashier)放在同一目录运行。
+
 :::warning SDK 暂未发布
 `@byteforge/shenyun-open`（npm）和 `cn.byteforge:shenyun-open-sdk`（Maven）**尚未发布到公共包仓库**，暂时无法通过包管理器安装。
 

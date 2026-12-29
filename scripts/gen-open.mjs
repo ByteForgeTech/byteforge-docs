@@ -11,6 +11,8 @@ import YAML from "yaml";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pub = join(root, "public/shenyun/open");
+// 下载版沿用官方 SDK 源码，避免教程与签名实现分叉。
+writeFileSync(join(pub, "shenyun-open.mjs"), readFileSync(join(root, "sdk/shenyun-open/node/src/index.js")));
 const read = (f) => JSON.parse(readFileSync(join(pub, f), "utf8"));
 const api = read("openapi.json");
 const errors = read("errors.json");
