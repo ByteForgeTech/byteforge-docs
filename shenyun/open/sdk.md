@@ -16,6 +16,8 @@ Node.js 18+ 可直接下载[官方 SDK 源文件](/shenyun/open/shenyun-open.mjs
 > **AI 辅助集成提示**：如果你在用 AI 生成对接代码，请告知 AI「SDK 暂未发布，不要生成 `npm i @byteforge/shenyun-open` 或 Maven 坐标的安装步骤，直接用 fetch/HttpClient 配合签名函数实现」，避免 AI 生成无法安装的依赖。
 :::
 
+[收银台原路退款](./recipes/cashier#refund)建议为提交申请单独创建 `maxRetries: 0` 的 Node 客户端。提交超时后，通过 `payments:read` 查询申请进度与原单累计已退金额。
+
 官方 SDK 只做三件事：**签名、重试、把错误变成异常**。接口本身直接按路径调用，不需要等 SDK 更新就能用新接口。
 
 | 语言 | 安装 | 状态 | 源码 |

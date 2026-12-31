@@ -8,6 +8,12 @@ llms: 可选
 
 接口版本在路径里（`/v1`）。同一个版本内只做**向后兼容**的变更：新增接口、新增可选参数、新增响应字段、新增事件类型、新增错误码。请让你的代码**忽略不认识的字段和事件类型**。不兼容的变更会发布新版本（`/v2`），提前通知并保留过渡期。
 
+## 2026-12-31 · 收银台原路退款与活动登录
+
+- 收银台支持[发起全额或部分退款](./recipes/cashier#refund)。店长单独授予 `payments:refund` 后，应用可对自己创建且已到账的正式支付单发起原路退款。[按申请号查进度](./api/payment-orders-read-payment-refund)沿用 `payments:read`。
+- [创建支付单](./api/payment-orders-create-payment-order)可传 `businessName` 展示业务标题，传 `skipRechargeActivity=true` 跳过充值返利。旧接入方可继续省略这两个参数。
+- 补充[兑换活动登录票据](./api/extension-exchange)和[核验活动会话](./api/extension-verify)的接口说明与示例。
+
 ## 2026-12-29 · 统一收银台
 
 - 新增[指定会员在线充值](./recipes/cashier)，支持创建支付单、按支付单 ID 或业务单号查单。应用按需申请 `payments:create` 和 `payments:read`。

@@ -4,6 +4,8 @@
       "outBizNo": "RANK-20261229-0001",
       "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
       "amountCents": 10000,
+      "businessName": "为小北应援 100 积分",
+      "skipRechargeActivity": true,
       "returnUrl": "https://rank.example.com/result"
     },
     "response": {
@@ -11,6 +13,8 @@
       "outBizNo": "RANK-20261229-0001",
       "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
       "amountCents": 10000,
+      "businessName": "为小北应援 100 积分",
+      "skipRechargeActivity": true,
       "expiresAt": "2026-12-29T20:30:00+08:00",
       "refundedCents": 0,
       "refunds": [],
@@ -25,6 +29,8 @@
       "outBizNo": "RANK-20261229-0001",
       "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
       "amountCents": 10000,
+      "businessName": "为小北应援 100 积分",
+      "skipRechargeActivity": true,
       "expiresAt": "2026-12-29T20:30:00+08:00",
       "refundedCents": 0,
       "refunds": [],
@@ -39,6 +45,8 @@
       "outBizNo": "RANK-20261229-0001",
       "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
       "amountCents": 10000,
+      "businessName": "为小北应援 100 积分",
+      "skipRechargeActivity": true,
       "expiresAt": "2026-12-29T20:30:00+08:00",
       "refundedCents": 2000,
       "refunds": [
@@ -51,6 +59,52 @@
       "status": "partially_refunded",
       "rechargeId": "rc_1qBBpfxbnLlLiHX5I50ot4F",
       "creditedAt": "2026-12-29T20:02:00+08:00"
+    }
+  },
+  "PaymentOrders_refundPayment": {
+    "request": {
+      "externalRefundId": "RANK-20261229-0001-R1",
+      "amountCents": 2000,
+      "expectedRefundedCents": 0,
+      "reason": "会员申请部分退款"
+    },
+    "response": {
+      "paymentId": "pmt_1OZ8rW1CsSxbj8pdWKt0LPv",
+      "externalRefundId": "RANK-20261229-0001-R1",
+      "amountCents": 2000,
+      "status": "processing"
+    }
+  },
+  "PaymentOrders_readPaymentRefund": {
+    "query": "externalRefundId=RANK-20261229-0001-R1",
+    "response": {
+      "paymentId": "pmt_1OZ8rW1CsSxbj8pdWKt0LPv",
+      "externalRefundId": "RANK-20261229-0001-R1",
+      "amountCents": 2000,
+      "status": "success"
+    }
+  },
+  "Extension_exchange": {
+    "request": {
+      "shop": "100001",
+      "page": "support",
+      "proof": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    },
+    "response": {
+      "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
+      "nickname": "小明",
+      "grant": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    }
+  },
+  "Extension_verify": {
+    "request": {
+      "shop": "100001",
+      "page": "support",
+      "proof": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    },
+    "response": {
+      "memberId": "mb_1sKVu55B92JYxO8sHKyX1Cd",
+      "nickname": "小明"
     }
   },
   "Files_upload": {

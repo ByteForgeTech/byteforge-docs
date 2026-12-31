@@ -40,13 +40,13 @@ llms: 指南
 | 429 | 限流 | 按 `Retry-After` |
 | 5xx | 我们的问题或依赖暂时不可用 | 是，同一个业务单号 |
 
-全部错误码见[错误码表](../reference/errors)。
+[收银台退款](../recipes/cashier#refund)遇到超时或 5xx 时，请按原申请号查进度。查询暂时返回 404 也不能证明退款未执行。全部错误码见[错误码表](../reference/errors)。
 
 ## 需要特别处理的错误
 
 | code | 场景 | 建议 |
 |---|---|---|
-| `INSUFFICIENT_BALANCE` | 下单、退充值、冲销赠送时储值不够 | `details.availableCents` 是当前可用储值。下单前先充值；退充值时通常先退订单 |
+| `INSUFFICIENT_BALANCE` | 下单、退充值、冲销赠送时储值不够 | 若返回 `details.availableCents`，该值为可用储值。收银台退款时请核对消费和冻结金额 |
 | `DAILY_LIMIT_EXCEEDED` | 超过店长设置的每日 / 单笔上限 | 次日恢复，或请店长调高 |
 | `OUT_BIZ_NO_CONFLICT` | 单号被参数不同的请求用过 | 检查是不是单号生成逻辑有 bug |
 | `APPLICATION_STATE_INVALID` | 陪玩申请不在你要审的阶段 | 查申请详情看当前阶段（可能店铺后台已经审过） |

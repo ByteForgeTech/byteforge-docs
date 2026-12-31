@@ -24,13 +24,13 @@
   }, {
     "name" : "事件"
   }, {
+    "name" : "会员"
+  }, {
     "name" : "工具"
   }, {
     "name" : "订单"
   }, {
     "name" : "基础"
-  }, {
-    "name" : "会员"
   }, {
     "name" : "储值"
   }, {
@@ -41,7 +41,7 @@
       "post" : {
         "operationId" : "AssetGrants_cancelBackpackItem",
         "summary" : "取消背包物品",
-        "description" : "取消未核销的物品。已取消的再调一次直接返回；已核销、已过期的不能取消（422）。\n\n**权限范围**：`assets:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "取消未核销的物品。已取消的再调一次直接返回；已核销、已过期的不能取消（422）。\n\n**权限范围**：`assets:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "parameters" : [ {
@@ -690,7 +690,7 @@
       "post" : {
         "operationId" : "CompanionApplications_approveEntry",
         "summary" : "入驻通过",
-        "description" : "三级审核都通过（REVIEW_PASSED）后调用：授陪玩角色、授申请里的证书、刷新登录态、进审核群、按店铺设置同步到关联商户。\n已入驻的再调直接返回；其他状态 409。`pledgeType=full` 时押金钱包余额须已够应缴保证金。\n\n**权限范围**：`companions:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "三级审核都通过（REVIEW_PASSED）后调用：授陪玩角色、授申请里的证书、刷新登录态、进审核群、按店铺设置同步到关联商户。\n已入驻的再调直接返回；其他状态 409。`pledgeType=full` 时押金钱包余额须已够应缴保证金。\n\n**权限范围**：`companions:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "陪玩入驻" ],
         "x-scope" : "companions:write",
         "requestBody" : {
@@ -842,7 +842,7 @@
       "post" : {
         "operationId" : "CompanionApplications_review",
         "summary" : "审核当前阶段",
-        "description" : "按顺序调三次：`recruit` 招募 → `examiner` 考官 → `invigilator` 监考。`stage` 必须等于申请当前所处的阶段，\n否则 409 `APPLICATION_STATE_INVALID`（同一阶段只会被审一次，和店铺后台同时审也不会重复推进）。\n通过推进到下一阶段（监考通过后为 REVIEW_PASSED），驳回进入该阶段的驳回状态。审核记录的操作人显示「开放平台 · 应用名 · 操作人」。\n\n**权限范围**：`companions:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "按顺序调三次：`recruit` 招募 → `examiner` 考官 → `invigilator` 监考。`stage` 必须等于申请当前所处的阶段，\n否则 409 `APPLICATION_STATE_INVALID`（同一阶段只会被审一次，和店铺后台同时审也不会重复推进）。\n通过推进到下一阶段（监考通过后为 REVIEW_PASSED），驳回进入该阶段的驳回状态。审核记录的操作人显示「开放平台 · 应用名 · 操作人」。\n\n**权限范围**：`companions:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "陪玩入驻" ],
         "x-scope" : "companions:write",
         "requestBody" : {
@@ -1213,7 +1213,7 @@
       "patch" : {
         "operationId" : "Companions_update",
         "summary" : "启用 / 停用、标签",
-        "description" : "停用后陪玩不能登录接单；`tagIds` 覆盖式设置陪玩标签。\n\n**权限范围**：`companions:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "停用后陪玩不能登录接单；`tagIds` 覆盖式设置陪玩标签。\n\n**权限范围**：`companions:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "陪玩" ],
         "x-scope" : "companions:write",
         "requestBody" : {
@@ -1345,7 +1345,7 @@
       "post" : {
         "operationId" : "Companions_certs",
         "summary" : "授证 / 撤证",
-        "description" : "`add` 授予、`remove` 撤销，可同时传。已有的再授、没有的再撤都不会出错。\n\n**权限范围**：`companions:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "`add` 授予、`remove` 撤销，可同时传。已有的再授、没有的再撤都不会出错。\n\n**权限范围**：`companions:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "陪玩" ],
         "x-scope" : "companions:write",
         "requestBody" : {
@@ -1578,7 +1578,7 @@
       "post" : {
         "operationId" : "AssetGrants_voidCoupon",
         "summary" : "作废优惠券",
-        "description" : "作废未使用的券。已作废的再调一次直接返回；已使用、已过期、下单占用中的券不能作废（422）。\n\n**权限范围**：`assets:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "作废未使用的券。已作废的再调一次直接返回；已使用、已过期、下单占用中的券不能作废（422）。\n\n**权限范围**：`assets:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "requestBody" : {
@@ -1835,11 +1835,235 @@
         }
       }
     },
+    "/extensions/exchange" : {
+      "post" : {
+        "operationId" : "Extension_exchange",
+        "summary" : "兑换活动登录票据",
+        "description" : "绑定当前应用、店铺及页面，60 秒内仅可使用一次。grant 仅供扩展服务端保存。\n\n**权限范围**：`members:read`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
+        "tags" : [ "会员" ],
+        "x-scope" : "members:read",
+        "requestBody" : {
+          "required" : true,
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Proof"
+              }
+            }
+          }
+        },
+        "x-errors" : [ ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Identity"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413" : {
+            "description" : "PAYLOAD_TOO_LARGE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415" : {
+            "description" : "UNSUPPORTED_MEDIA_TYPE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/extensions/verify" : {
+      "post" : {
+        "operationId" : "Extension_verify",
+        "summary" : "核验活动会话",
+        "description" : "proof 传入兑换得到的 grant，原登录退出或超过两小时失效。\n\n**权限范围**：`members:read`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
+        "tags" : [ "会员" ],
+        "x-scope" : "members:read",
+        "requestBody" : {
+          "required" : true,
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Proof"
+              }
+            }
+          }
+        },
+        "x-errors" : [ ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Identity"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413" : {
+            "description" : "PAYLOAD_TOO_LARGE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415" : {
+            "description" : "UNSUPPORTED_MEDIA_TYPE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/files" : {
       "post" : {
         "operationId" : "Files_upload",
         "summary" : "上传文件",
-        "description" : "请求体就是文件的**原始字节**（不是 multipart，不是 base64），`Content-Type` 写文件类型：\n`image/jpeg`、`image/png`、`image/webp`、`application/pdf`，单个文件不超过 10 MB。签名照常计算（请求体哈希就是文件内容的 SHA-256）。\n服务端按文件头识别真实类型，与 `Content-Type` 不一致直接拒绝。\n\n返回的 `fileId` 用在陪玩申请的图片字段里（如 `\"idcardImgOssIds\": [\"file_…\", \"file_…\"]`）。文件存进店铺的私有证照存储，\n只有店铺后台能看到。**上传后 24 小时内没被引用的文件会被自动清理**，所以上传失败直接重传即可，没有副作用。\n\n**权限范围**：`files:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "请求体就是文件的**原始字节**（不是 multipart，不是 base64），`Content-Type` 写文件类型：\n`image/jpeg`、`image/png`、`image/webp`、`application/pdf`，单个文件不超过 10 MB。签名照常计算（请求体哈希就是文件内容的 SHA-256）。\n服务端按文件头识别真实类型，与 `Content-Type` 不一致直接拒绝。\n\n返回的 `fileId` 用在陪玩申请的图片字段里（如 `\"idcardImgOssIds\": [\"file_…\", \"file_…\"]`）。文件存进店铺的私有证照存储，\n只有店铺后台能看到。**上传后 24 小时内没被引用的文件会被自动清理**，所以上传失败直接重传即可，没有副作用。\n\n**权限范围**：`files:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "工具" ],
         "x-scope" : "files:write",
         "requestBody" : {
@@ -1990,7 +2214,7 @@
       "post" : {
         "operationId" : "AssetGrants_reverseGift",
         "summary" : "冲销赠送",
-        "description" : "把赠送的储值扣回来（原路冲销，店铺营销支出同时冲回）。已冲销的再调一次直接返回。\n会员可用储值不够扣时默认 409 `INSUFFICIENT_BALANCE`；确认要扣成负数时传 `allowNegative: true`。\n\n**权限范围**：`assets:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "把赠送的储值扣回来（原路冲销，店铺营销支出同时冲回）。已冲销的再调一次直接返回。\n会员可用储值不够扣时默认 409 `INSUFFICIENT_BALANCE`；确认要扣成负数时传 `allowNegative: true`。\n\n**权限范围**：`assets:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "资产发放" ],
         "x-scope" : "assets:write",
         "requestBody" : {
@@ -2244,7 +2468,7 @@
       "post" : {
         "operationId" : "Orders_cancelMatchTask",
         "summary" : "撤回抢单任务",
-        "description" : "撤回还没抢满的任务，预冻结的储值解冻。已撤回的再调直接返回；已抢满的请取消 / 退款订单（409）。\n\n**权限范围**：`orders:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "撤回还没抢满的任务，预冻结的储值解冻。已撤回的再调直接返回；已抢满的请取消 / 退款订单（409）。\n\n**权限范围**：`orders:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "订单" ],
         "x-scope" : "orders:write",
         "requestBody" : {
@@ -3698,7 +3922,7 @@
       "post" : {
         "operationId" : "Members_loginTicket",
         "summary" : "生成一次性登录链接",
-        "description" : "生成一个 60 秒内有效、只能用一次的登录链接，浏览器打开后直接以该会员身份登录店铺 H5，进入指定落地页。\n落地页 `landing`：`grab_hall` 抢单大厅、`home` 首页、`companion_progress` 入驻进度、`my_assets` 我的资产。\n**链接必须在用户点击时实时获取，不能提前生成放在页面上。** 有员工 / 管理角色的会员不能签发（422）。\n\n**权限范围**：`members:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "生成一个 60 秒内有效、只能用一次的登录链接，浏览器打开后直接以该会员身份登录店铺 H5，进入指定落地页。\n落地页 `landing`：`grab_hall` 抢单大厅、`home` 首页、`companion_progress` 入驻进度、`my_assets` 我的资产。\n**链接必须在用户点击时实时获取，不能提前生成放在页面上。** 有员工 / 管理角色的会员不能签发（422）。\n\n**权限范围**：`members:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "会员" ],
         "x-scope" : "members:write",
         "requestBody" : {
@@ -4813,7 +5037,7 @@
       "post" : {
         "operationId" : "Orders_cancel",
         "summary" : "取消订单",
-        "description" : "取消还没开始服务的订单（待支付 / 已冻结等陪玩接单），冻结的储值解冻。已取消的再调直接返回；已开始服务的请走退款（409）。\n\n**权限范围**：`orders:write`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "取消还没开始服务的订单（待支付 / 已冻结等陪玩接单），冻结的储值解冻。已取消的再调直接返回；已开始服务的请走退款（409）。\n\n**权限范围**：`orders:write`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "订单" ],
         "x-scope" : "orders:write",
         "requestBody" : {
@@ -5417,6 +5641,266 @@
           },
           "404" : {
             "description" : "NOT_FOUND",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payment-orders/{paymentId}/refunds" : {
+      "get" : {
+        "operationId" : "PaymentOrders_readPaymentRefund",
+        "summary" : "按外部退款单号查询在线退款",
+        "description" : "**权限范围**：`payments:read`",
+        "tags" : [ "收银台" ],
+        "x-scope" : "payments:read",
+        "parameters" : [ {
+          "name" : "paymentId",
+          "in" : "path",
+          "required" : true,
+          "description" : "收银台支付单 ID（pmt_…）",
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^pmt_[1-9][0-9A-Za-z]{22}$"
+          }
+        }, {
+          "name" : "externalRefundId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "x-errors" : [ "NOT_FOUND" ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OnlineRefundView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "NOT_FOUND",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "RATE_LIMITED / CONCURRENCY_LIMIT / DAILY_QUOTA_EXCEEDED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "INTERNAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503" : {
+            "description" : "CAPABILITY_DISABLED / TEMPORARILY_UNAVAILABLE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "operationId" : "PaymentOrders_refundPayment",
+        "summary" : "在线充值原路退款",
+        "description" : "仅限本应用正式订单。提交前查原单，禁止强制扣款。结果不明时请按原退款号查询，不可换号重退。\n\n**权限范围**：`payments:refund`\n\n**幂等单号**：`externalRefundId`。同号同参数重复请求返回原业务记录的当前结果（响应头 `X-Sy-Replayed: true`），同号不同参数返回 409 `OUT_BIZ_NO_CONFLICT`。",
+        "tags" : [ "收银台" ],
+        "x-scope" : "payments:refund",
+        "x-idempotent-by" : "externalRefundId",
+        "requestBody" : {
+          "required" : true,
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OnlineRefund"
+              }
+            }
+          }
+        },
+        "parameters" : [ {
+          "name" : "paymentId",
+          "in" : "path",
+          "required" : true,
+          "description" : "收银台支付单 ID（pmt_…）",
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^pmt_[1-9][0-9A-Za-z]{22}$"
+          }
+        } ],
+        "x-errors" : [ "NOT_FOUND", "INSUFFICIENT_BALANCE", "ORDER_STATE_INVALID", "BUSINESS_RULE", "OUT_BIZ_NO_CONFLICT" ],
+        "responses" : {
+          "200" : {
+            "description" : "成功",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OnlineRefundView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "INVALID_REQUEST / TENANT_PARAM_FORBIDDEN / PATH_NOT_CANONICAL",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "SIGNATURE_INVALID / TIMESTAMP_EXPIRED / NONCE_REUSED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "IP_NOT_ALLOWED / SCOPE_REQUIRED / APP_PAUSED / FEATURE_NOT_ENABLED",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "NOT_FOUND",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "OUT_BIZ_NO_CONFLICT / INSUFFICIENT_BALANCE / ORDER_STATE_INVALID",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413" : {
+            "description" : "PAYLOAD_TOO_LARGE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415" : {
+            "description" : "UNSUPPORTED_MEDIA_TYPE",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422" : {
+            "description" : "BUSINESS_RULE",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -6230,7 +6714,7 @@
       "post" : {
         "operationId" : "Sms_send",
         "summary" : "发送短信验证码",
-        "description" : "限频：同手机号 60 秒 1 次、滚动 60 分钟 10 次、北京时间自然日 20 次；同应用 30 次/分钟、2000 次/天。验证码 5 分钟过期，错 5 次作废。测试凭证不真发，验证码固定为 246810。\n\n**权限范围**：`sms:send`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "限频：同手机号 60 秒 1 次、滚动 60 分钟 10 次、北京时间自然日 20 次；同应用 30 次/分钟、2000 次/天。验证码 5 分钟过期，错 5 次作废。测试凭证不真发，验证码固定为 246810。\n\n**权限范围**：`sms:send`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "工具" ],
         "x-scope" : "sms:send",
         "requestBody" : {
@@ -6352,7 +6836,7 @@
       "post" : {
         "operationId" : "Sms_verify",
         "summary" : "校验短信验证码",
-        "description" : "校验成功后验证码立即作废。只有发起这次验证的应用能校验。\n\n**权限范围**：`sms:send`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "校验成功后验证码立即作废。只有发起这次验证的应用能校验。\n\n**权限范围**：`sms:send`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "工具" ],
         "x-scope" : "sms:send",
         "requestBody" : {
@@ -6571,7 +7055,7 @@
       "post" : {
         "operationId" : "Webhooks_create",
         "summary" : "登记通知地址",
-        "description" : "必须是 https（测试凭证可用 http）；不能指向内网；端口只能 443 / 80 / 8443。一个应用最多 5 个。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "必须是 https（测试凭证可用 http）；不能指向内网；端口只能 443 / 80 / 8443。一个应用最多 5 个。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "事件" ],
         "x-scope" : "webhooks:manage",
         "requestBody" : {
@@ -6693,7 +7177,7 @@
       "delete" : {
         "operationId" : "Webhooks_delete",
         "summary" : "删除通知地址",
-        "description" : "**权限范围**：`webhooks:manage`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "**权限范围**：`webhooks:manage`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "事件" ],
         "x-scope" : "webhooks:manage",
         "parameters" : [ {
@@ -6796,7 +7280,7 @@
       "patch" : {
         "operationId" : "Webhooks_update",
         "summary" : "修改通知地址",
-        "description" : "只传要改的字段；`enabled: true` 会同时清零失败计数。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "只传要改的字段；`enabled: true` 会同时清零失败计数。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "事件" ],
         "x-scope" : "webhooks:manage",
         "requestBody" : {
@@ -6928,7 +7412,7 @@
       "post" : {
         "operationId" : "Webhooks_rotate",
         "summary" : "轮换通知密钥",
-        "description" : "返回新 secret；之后 24 小时内签名头同时带新旧两个签名，任意一个对上即可。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "返回新 secret；之后 24 小时内签名头同时带新旧两个签名，任意一个对上即可。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "事件" ],
         "x-scope" : "webhooks:manage",
         "parameters" : [ {
@@ -7030,7 +7514,7 @@
       "post" : {
         "operationId" : "Webhooks_test",
         "summary" : "发送测试事件",
-        "description" : "向这个地址发一条 `ping` 事件，用来确认地址和验签代码正确。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：本身幂等，重复调用结果相同。",
+        "description" : "向这个地址发一条 `ping` 事件，用来确认地址和验签代码正确。\n\n**权限范围**：`webhooks:manage`\n\n**幂等**：重复调用不会重复执行同一业务操作，返回结果可能随状态变化。",
         "tags" : [ "事件" ],
         "x-scope" : "webhooks:manage",
         "parameters" : [ {
@@ -7788,6 +8272,16 @@
             "type" : "string",
             "maxLength" : 1024,
             "description" : "可选的浏览器返回页，须与应用登记的 HTTPS 地址完全相同"
+          },
+          "skipRechargeActivity" : {
+            "type" : "boolean",
+            "description" : "传 true 时仅充值本金，不参加充值返利。默认 false，重试必须沿用首次参数。"
+          },
+          "businessName" : {
+            "type" : "string",
+            "maxLength" : 96,
+            "pattern" : "^(?:(?=.*[^\\s\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])[^<>\\x00-\\x1f\\x7f-\\x9f\\u2028-\\u202e\\u2066-\\u2069]+)$",
+            "description" : "可选的收银台业务标题，最多 96 字，重试须保持一致。仅展示，不改变钱包入账和返利规则。"
           }
         }
       },
@@ -8065,6 +8559,22 @@
           "outBizNo" : {
             "type" : "string",
             "description" : "商户业务单号（幂等键，1~64 位可见 ASCII；失败用同一个单号重试）"
+          }
+        }
+      },
+      "Identity" : {
+        "type" : "object",
+        "properties" : {
+          "memberId" : {
+            "type" : "string",
+            "description" : "会员 ID（mb_…）"
+          },
+          "nickname" : {
+            "type" : "string",
+            "description" : "昵称"
+          },
+          "grant" : {
+            "type" : "string"
           }
         }
       },
@@ -8434,6 +8944,62 @@
           }
         }
       },
+      "OnlineRefund" : {
+        "type" : "object",
+        "required" : [ "externalRefundId", "amountCents", "expectedRefundedCents", "reason" ],
+        "properties" : {
+          "externalRefundId" : {
+            "type" : "string",
+            "minLength" : 1,
+            "maxLength" : 64,
+            "description" : "每笔退款唯一的外部单号。同号重试须保持全部参数一致。"
+          },
+          "amountCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "minimum" : 1,
+            "maximum" : 1000000000,
+            "description" : "本次原路退回的金额，单位分"
+          },
+          "expectedRefundedCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "minimum" : 0,
+            "maximum" : 1000000000,
+            "description" : "操作前已成功退款的累计金额，单位分"
+          },
+          "reason" : {
+            "type" : "string",
+            "minLength" : 1,
+            "maxLength" : 120,
+            "pattern" : "^(?:^[^<>\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+$)$",
+            "description" : "退款原因"
+          }
+        }
+      },
+      "OnlineRefundView" : {
+        "type" : "object",
+        "required" : [ "amountCents" ],
+        "properties" : {
+          "paymentId" : {
+            "type" : "string",
+            "description" : "收银台支付单 ID（pmt_…）"
+          },
+          "externalRefundId" : {
+            "type" : "string",
+            "description" : "外部平台退款单号（幂等键）"
+          },
+          "amountCents" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "金额（分）"
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "success 渠道成功，processing 处理中，failed 失败，unconfirmed 待核实。到账与积分请按原单 refundedCents 对账。"
+          }
+        }
+      },
       "OrderView" : {
         "type" : "object",
         "required" : [ "unitPriceCents", "originalAmountCents", "discountCents", "amountCents", "refundedCents" ],
@@ -8544,7 +9110,7 @@
       },
       "PaymentOrderView" : {
         "type" : "object",
-        "required" : [ "amountCents", "refundedCents" ],
+        "required" : [ "amountCents", "refundedCents", "skipRechargeActivity" ],
         "properties" : {
           "paymentId" : {
             "type" : "string",
@@ -8596,6 +9162,14 @@
               "$ref" : "#/components/schemas/PaymentRefundView"
             },
             "description" : "按流水时间排列的成功退款明细，未退款时为空数组"
+          },
+          "skipRechargeActivity" : {
+            "type" : "boolean",
+            "description" : "本单是否排除充值返利"
+          },
+          "businessName" : {
+            "type" : "string",
+            "description" : "建单时提供的业务标题"
           }
         }
       },
@@ -8679,6 +9253,26 @@
             "items" : {
               "$ref" : "#/components/schemas/AdditionalServiceView"
             }
+          }
+        }
+      },
+      "Proof" : {
+        "type" : "object",
+        "required" : [ "shop", "page", "proof" ],
+        "properties" : {
+          "shop" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "page" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^(?:[a-z0-9][a-z0-9_-]{0,47})$"
+          },
+          "proof" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^(?:[A-Za-z0-9]{43})$"
           }
         }
       },

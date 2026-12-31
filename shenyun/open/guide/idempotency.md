@@ -8,7 +8,9 @@ llms: 指南
 
 ## 一句话规则
 
-**写接口失败时，用同一个业务单号、同样的参数原样重试；只有拿到 2xx 才算成功。**
+**同一次操作始终使用同一业务单号和同一组参数。** 接口返回 2xx 后，异步业务还需核实最终状态。
+
+[收银台退款](../recipes/cashier#refund)结果不明时，保留原申请并按 `externalRefundId` 查询进度。不要换号重退，也不要根据 HTTP 状态扣减积分。
 
 ## 业务单号
 
@@ -19,7 +21,8 @@ llms: 指南
 | 订单退款 | `outRefundNo` |
 | [收银台建单](../recipes/cashier) | `outBizNo`，2xx 只表示已建单，到账状态另查 |
 | 外部已收款的储值充值 | `channel` + `externalPaymentId` |
-| 充值退款 | `externalRefundId` |
+| 外部已收款的储值退款 | `externalRefundId` |
+| [收银台原路退款](../recipes/cashier#refund) | `externalRefundId`，每次新的部分退款使用独立单号 |
 | 提交陪玩申请 | `externalRef` |
 | 注册会员 | `phone` / `externalUserRef`（已存在直接返回） |
 
@@ -39,10 +42,12 @@ llms: 指南
 
 ## 什么时候重试
 
+下表适用于按业务单号重试的接口。收银台退款请先[查进度](../api/payment-orders-read-payment-refund)。活动登录票据只能兑换一次，过期或已使用时请从店铺重新进入。
+
 | 返回 | 怎么办 |
 |---|---|
-| 2xx | 成功。CDK、外部订单等你这边的状态在这之后再更新 |
-| 网络错误 / 超时 / 连接被重置 | **不确定是否已执行**——用同一个单号重试，安全 |
+| 2xx | 读取业务状态，确认已完成后再结算 |
+| 网络错误 / 超时 / 连接被重置 | 结果不明，能查单时先查原单。需要重试时沿用原单号及参数 |
 | 5xx（`INTERNAL`、`TEMPORARILY_UNAVAILABLE`、`CAPABILITY_DISABLED`） | 用同一个单号重试 |
 | 429 | 按 `Retry-After` 头的秒数等待后重试 |
 | 401 `TIMESTAMP_EXPIRED` / `NONCE_REUSED` | 重新签名（新时间戳、新 Nonce）后重试 |

@@ -21,7 +21,9 @@ llms: 指南
 
 ## 店铺
 
-凭证属于哪家店，请求就操作哪家店，**请求里不能也不需要带任何店铺 / 租户参数**（带了直接 400 `TENANT_PARAM_FORBIDDEN`）。别家店的数据对你来说都是 404。
+凭证属于哪家店，请求就操作哪家店，请勿传入 `tenantId`、`tenant_id` 或 `X-Tenant-Id`，否则返回 400 `TENANT_PARAM_FORBIDDEN`。
+
+活动登录时，`shop` 和 `page` 用来核对当前店铺和页面归属。服务端用 `members:read` 在 60 秒内[兑换一次性票据](../api/extension-exchange)，将返回的 `grant` 仅保存在服务端。需要[核验会话](../api/extension-verify)时，将这个 `grant` 放在 `proof` 字段，沿用同一店铺和页面。用户退出原登录或满两小时后会话失效。
 
 ## 会员
 
@@ -58,9 +60,9 @@ llms: 指南
 
 ## 业务单号（幂等）
 
-收银台建单、发券、发背包、赠送储值和加成长值都用 `outBizNo`。外部已收款的充值用 `channel + externalPaymentId`，对应退款用 `externalRefundId`。下单用 `outOrderNo`，订单退款用 `outRefundNo`，陪玩申请用 `externalRef`。
+收银台建单、发券、发背包、赠送储值和加成长值都用 `outBizNo`。外部已收款的充值用 `channel + externalPaymentId`，对应退款和收银台原路退款都用 `externalRefundId`，两类退款的接口和权限不同。下单用 `outOrderNo`，订单退款用 `outRefundNo`，陪玩申请用 `externalRef`。
 
-同一个单号只会执行一次。网络超时、5xx、429 时**用同一个单号原样重试**，绝不会重复发放。详见[幂等与重试](./idempotency)。
+请求超时先查原单。需要重试时保持原业务单号和参数不变。详见[幂等与重试](./idempotency)。
 
 ## 操作人
 

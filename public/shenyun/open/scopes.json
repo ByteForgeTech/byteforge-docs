@@ -7,13 +7,21 @@
   "defaultChecked" : false,
   "endpoints" : [ "POST /payment-orders · 创建在线充值支付单" ]
 }, {
+  "code" : "payments:refund",
+  "group" : "收银台",
+  "description" : "仅对本应用已到账的在线充值原路退款，支持部分退款",
+  "readOnly" : false,
+  "sensitive" : true,
+  "defaultChecked" : false,
+  "endpoints" : [ "POST /payment-orders/{paymentId}/refunds · 在线充值原路退款" ]
+}, {
   "code" : "payments:read",
   "group" : "收银台",
   "description" : "查询本应用的在线充值支付单和退款",
   "readOnly" : true,
   "sensitive" : false,
   "defaultChecked" : true,
-  "endpoints" : [ "GET /payment-orders · 按业务单号查在线充值", "GET /payment-orders/{paymentId} · 查询在线充值支付单" ]
+  "endpoints" : [ "GET /payment-orders · 按业务单号查在线充值", "GET /payment-orders/{paymentId} · 查询在线充值支付单", "GET /payment-orders/{paymentId}/refunds · 按外部退款单号查询在线退款" ]
 }, {
   "code" : "store:read",
   "group" : "店铺",
@@ -29,7 +37,7 @@
   "readOnly" : true,
   "sensitive" : false,
   "defaultChecked" : true,
-  "endpoints" : [ "GET /members · 查找会员", "GET /members/{memberId} · 会员资料" ]
+  "endpoints" : [ "POST /extensions/exchange · 兑换活动登录票据", "POST /extensions/verify · 核验活动会话", "GET /members · 查找会员", "GET /members/{memberId} · 会员资料" ]
 }, {
   "code" : "members:write",
   "group" : "会员",
